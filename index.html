@@ -109,14 +109,16 @@ var SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACAB
 var vbar=document.getElementById("vbar"),cv=document.getElementById("wave"),stream=null,actx=null,an=null,raf=0,vs=null;
 function dbg(m,w){var d=document.createElement("div");d.className="dbg"+(w?" warn":"");d.textContent=m;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
 function clean(t){return t.replace(/[*#`_>~|]/g,"").replace(/\s+/g," ").trim().slice(0,600)}
-var ttsCache={};
+var ttsCache={},ttsBlock=0;
 function ttsFetch(t){t=clean(t);var v=vs;
  if(ttsCache[t])return Promise.resolve({url:ttsCache[t]});
  function once(){return fetch(WORKER+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})}).then(async function(r){
   if(!r.ok){var et="";try{et=(await r.json()).error.message}catch(x){}var e=new Error("HTTP "+r.status+(et?", "+et:""));e.st=r.status;throw e}
   return r.blob()})}
- return once().catch(function(e){if(e.st==429||e.st>=500)return sleep(2000).then(once);throw e}).then(function(b){var u=URL.createObjectURL(b);ttsCache[t]=u;return {url:u}}).catch(function(e){
+ if(Date.now()<ttsBlock){vstat("Phone voice (Gemini limit, Charon back in "+Math.ceil((ttsBlock-Date.now())/1000)+" s)");if(v&&!v.warned){v.warned=1;dbg("\u26A0 Using the phone's voice: Gemini limit reached, Charon is back in about "+Math.ceil((ttsBlock-Date.now())/1000)+" s","warn")}return Promise.resolve({text:t})}
+ return once().then(function(b){var u=URL.createObjectURL(b);ttsCache[t]=u;return {url:u}}).catch(function(e){
   var why=/^HTTP 429/.test(e.message)?"too many requests, Worker limit":/Voice error 429/.test(e.message)?"Gemini free limit reached, wait a minute":/Voice key missing/.test(e.message)?"GEMINI_KEY is not set in Cloudflare":/Voice error (400|401|403)/.test(e.message)?"Gemini key is wrong or has no access":e.message;
+  if(/Voice error 429|^HTTP 429/.test(e.message))ttsBlock=Date.now()+60000;
   if(v&&!v.warned){v.warned=1;dbg("\u26A0 Charon voice failed ("+why+"). Using the phone's voice instead. ["+e.message+"]","warn")}
   vstat("Phone voice (Charon failed: "+why+")");return {text:t}})}
 function newVS(){vs={buf:"",first:false,items:[],closed:false,aborted:false,warned:0};var v=vs;v.finished=new Promise(function(r){v.fin=r});playLoop(v);return v}
