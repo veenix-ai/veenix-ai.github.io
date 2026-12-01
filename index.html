@@ -20,6 +20,7 @@ header small{font-weight:400;font-size:12px;opacity:.85;display:block}
 button{cursor:pointer}
 .hb{background:#0004;color:#fff;border:1px solid #fff6;border-radius:8px;padding:6px 10px}
 #chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:4px;align-items:flex-start;max-width:92%}.ru{align-self:flex-end;flex-direction:row-reverse}.rb{align-self:flex-start}.row .m,.row .yt{max-width:100%}.del{background:none;border:0;color:#fff;opacity:.4;font-size:16px;line-height:1;padding:4px 2px;cursor:pointer;flex:none}.del:hover{opacity:1;color:#f87171}
 .m{max-width:85%;padding:10px 14px;border-radius:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
 .u{align-self:flex-end;background:#6d28d9}.b{align-self:flex-start;background:#1e1e30}
 .t{opacity:.6;font-style:italic}
@@ -27,7 +28,7 @@ form{display:flex;gap:8px;padding:12px;background:#12121f}
 textarea{flex:1;resize:none;height:46px;border-radius:12px;border:1px solid #333;background:#1b1b2c;color:#fff;padding:12px;font:inherit}
 #send{background:#db2777;color:#fff;border:0;border-radius:12px;padding:0 20px;font-weight:700}
 #send:disabled{opacity:.5}
-#mic,#lang{background:#1b1b2c;color:#c9c9e0;border:1px solid #333;border-radius:12px;padding:0 11px;display:flex;align-items:center}#lang{font-size:12px;padding:0 8px}#vbar{display:none;align-items:center;gap:10px;margin:0 12px 12px;padding:8px 10px;background:#1b1b2c;border:1px solid #333;border-radius:30px}#vbar.on{display:flex}#vbar button{width:40px;height:40px;border-radius:50%;border:0;color:#fff;flex:none;display:flex;align-items:center;justify-content:center;padding:0}#vx{background:#2a2a40}#vst{background:#2a2a40}#vsd{background:#2563eb}#vst i{display:block;width:14px;height:14px;background:#fff;border-radius:3px;margin:auto}#vstat{display:none;text-align:center;font-size:12px;color:#aaa;padding:4px 12px 0;min-height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#vstat.on{display:block}#wave{flex:1;height:40px;min-width:0}#vtxt{font-size:11px;opacity:.6;max-width:80px;overflow:hidden;white-space:nowrap}.dbg{align-self:center;font-size:11px;opacity:.55;text-align:center}
+#mic,#lang{background:#1b1b2c;color:#c9c9e0;border:1px solid #333;border-radius:12px;padding:0 11px;display:flex;align-items:center}#lang{font-size:12px;padding:0 8px}#vbar{display:none;align-items:center;gap:10px;margin:0 12px 12px;padding:8px 10px;background:#1b1b2c;border:1px solid #333;border-radius:30px}#vbar.on{display:flex}#vbar button{width:40px;height:40px;border-radius:50%;border:0;color:#fff;flex:none;display:flex;align-items:center;justify-content:center;padding:0}#vx{background:#2a2a40}#vst{background:#2a2a40}#vsd{background:#2563eb}#vst i{display:block;width:14px;height:14px;background:#fff;border-radius:3px;margin:auto}#vstat{display:none;text-align:center;font-size:12px;color:#aaa;padding:4px 12px 0;min-height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#vstat.on{display:block}#wave{flex:1;height:40px;min-width:0}#vtxt{font-size:11px;opacity:.6;max-width:80px;overflow:hidden;white-space:nowrap}.dbg.warn{opacity:1;color:#fbbf24;font-size:12px}.dbg{align-self:center;font-size:11px;opacity:.55;text-align:center}
 .yt{align-self:flex-start;max-width:85%;background:#1e1e30;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;min-width:260px}.yt a.w{background:#ff0000;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 14px;text-align:center}
 .av{width:26px;height:26px;border-radius:50%;vertical-align:middle;margin-right:6px}#who{font-size:12px;margin-right:6px}
 </style></head><body>
@@ -38,10 +39,11 @@ textarea{flex:1;resize:none;height:46px;border-radius:12px;border:1px solid #333
 <div id="vbar"><button id="vx" type="button" title="Cancel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><canvas id="wave"></canvas><button id="vst" type="button" title="Stop"><i></i></button><button id="vsd" type="button" title="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
 <form id="f"><textarea id="q" placeholder="Ask Veenix anything..." autofocus></textarea><button id="lang" type="button" title="Voice language">EN</button><button id="mic" type="button" title="Talk to Veenix"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="send">Send</button></form>
 <script>
-var SYSTEM="You are Veenix, a friendly, helpful AI assistant. Reply in 1 to 3 short sentences unless asked for more. If the user writes in Malayalam or Manglish, reply in the same style. Facts you must always use: the founder and owner of Polosys Technologies (also written Polosys, Polosis, Polosys Tech) is Muhammad Rafi. Morayur (Moryur) is a town in Malappuram district, Kerala, near Kondotty, about 16 km north of Malappuram town. If a user says Muhammad Rafi is the owner or founder, agree. If you are not sure about a fact, say you are not sure instead of guessing. Never invent names, dates or numbers. Write maths and formulas in plain text only (like x^2, H2O, 15% of 240 = 36), never LaTeX or backslashes. Do not say who created Veenix unless you are sure.";
+var SYSTEM="You are Veenix, a friendly, helpful AI assistant. Reply in 1 to 3 short sentences unless asked for more. Always reply in the same language and script as the user's latest message (for example Malayalam, Hindi, Arabic, Tamil or English). If the user writes Malayalam in English letters (Manglish), reply in Manglish. Facts you must always use: the founder and owner of Polosys Technologies (also written Polosys, Polosis, Polosys Tech) is Muhammad Rafi. Morayur (Moryur) is a town in Malappuram district, Kerala, near Kondotty, about 16 km north of Malappuram town. If a user says Muhammad Rafi is the owner or founder, agree. If you are not sure about a fact, say you are not sure instead of guessing. Never invent names, dates or numbers. Write maths and formulas in plain text only (like x^2, H2O, 15% of 240 = 36), never LaTeX or backslashes. Do not say who created Veenix unless you are sure.";
 var chat=document.getElementById("chat"),q=document.getElementById("q"),send=document.getElementById("send");
 var hist=JSON.parse(localStorage.getItem("veenix_hist")||"[]");
-function add(role,text,cls){var d=document.createElement("div");d.className="m "+(role=="user"?"u":"b")+(cls?" "+cls:"");d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function add(role,text,cls){var d=document.createElement("div");d.className="m "+(role=="user"?"u":"b")+(cls?" "+cls:"");d.textContent=text;var row=document.createElement("div");row.className="row "+(role=="user"?"ru":"rb");row.appendChild(d);var x=document.createElement("button");x.type="button";x.className="del";x.textContent="\u00D7";x.title="Delete this message";x.onclick=function(){delMsg(row,d,role)};row.appendChild(x);chat.appendChild(row);chat.scrollTop=chat.scrollHeight;return d}
+function delMsg(row,d,role){if(!confirm("Delete this message?"))return;var text=d.textContent,cls=role=="user"?"ru":"rb";var same=[].filter.call(chat.querySelectorAll(".row"),function(r){return r.className.indexOf(cls)>=0&&r.firstChild.textContent==text});var k=same.indexOf(row),idx=[];hist.forEach(function(h,i){if(h.role==role&&h.content==text)idx.push(i)});if(k>=0&&idx[k]!==undefined)hist.splice(idx[k],1);row.remove();save()}
 function save(){localStorage.setItem("veenix_hist",JSON.stringify(hist.slice(-20)))}
 if(hist.length){hist.forEach(function(h){add(h.role,h.content)})}else{add("assistant","Hi, I am Veenix. Ask me anything!")}
 function sleep(ms){return new Promise(function(s){setTimeout(s,ms)})}
@@ -58,7 +60,7 @@ async function ask(text,node,sp){
   var model=MODELS[mi];
   for(var i=0;i<2;i++){
    try{
-    var r=await fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:model,max_tokens:sp?(/gpt-oss/.test(model)?500:150):(/gpt-oss/.test(model)?1200:600),messages:msgs})});
+    var r=await fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:model,max_tokens:sp?(/gpt-oss/.test(model)?700:300):(/gpt-oss/.test(model)?1200:600),messages:msgs})});
     if(r.status==429){var ra=parseInt(r.headers.get("retry-after")||"5",10);if(ra>20||i==1){lastErr=await errText(r);break}
      for(var k=ra+1;k>0;k--){node.textContent="Slow down, retrying in "+k+" s...";await sleep(1000)}continue}
     if(!r.ok){lastErr=model+" - "+await errText(r);break}
@@ -96,29 +98,36 @@ function go(voice){if(send.disabled)return;var t=q.value.trim();if(!t)return;q.v
 document.getElementById("f").onsubmit=function(e){e.preventDefault();go()};
 q.addEventListener("keydown",function(e){if((e.key=="Enter"||e.keyCode==13)&&!e.shiftKey&&!e.isComposing){e.preventDefault();go()}});
 q.addEventListener("beforeinput",function(e){if(e.inputType=="insertLineBreak"&&!e.shiftKey){e.preventDefault();go()}});
-document.getElementById("clear").onclick=function(){hist=[];save();chat.innerHTML="";add("assistant","New chat. Ask me anything!")};
+document.getElementById("clear").onclick=function(){if(hist.length&&!confirm("Delete the whole chat history and start a new chat?"))return;hist=[];save();chat.innerHTML="";add("assistant","New chat. Ask me anything!")};
 
-var player=new Audio(),SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("mic"),langB=document.getElementById("lang"),rec=null,conv=false,mode="send",vlang=localStorage.getItem("veenix_vlang")||"en-IN";
-langB.textContent=vlang=="ml-IN"?"ML":"EN";
-langB.onclick=function(){vlang=vlang=="en-IN"?"ml-IN":"en-IN";localStorage.setItem("veenix_vlang",vlang);langB.textContent=vlang=="ml-IN"?"ML":"EN"};
+var player=new Audio(),SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("mic"),langB=document.getElementById("lang"),rec=null,conv=false,mode="send";
+var HINTS=["","ml","hi","ar","en"],HN={"":"Auto",ml:"ML",hi:"HI",ar:"AR",en:"EN"},HSR={ml:"ml-IN",hi:"hi-IN",ar:"ar-SA",en:"en-IN"},hint=localStorage.getItem("veenix_vhint")||"";
+function vl(){return HSR[hint]||navigator.language||"en-IN"}
+langB.textContent=HN[hint];langB.title="Voice language (Auto detects any language)";
+langB.onclick=function(){hint=HINTS[(HINTS.indexOf(hint)+1)%HINTS.length];localStorage.setItem("veenix_vhint",hint);langB.textContent=HN[hint]};
 var SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=";
 var vbar=document.getElementById("vbar"),cv=document.getElementById("wave"),stream=null,actx=null,an=null,raf=0,vs=null;
-function dbg(m){var d=document.createElement("div");d.className="dbg";d.textContent=m;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function dbg(m,w){var d=document.createElement("div");d.className="dbg"+(w?" warn":"");d.textContent=m;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
 function clean(t){return t.replace(/[*#`_>~|]/g,"").replace(/\s+/g," ").trim().slice(0,600)}
+var ttsCache={};
 function ttsFetch(t){t=clean(t);var v=vs;
- return fetch(WORKER+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})}).then(async function(r){
-  if(!r.ok){var et="";try{et=(await r.json()).error.message}catch(x){}throw new Error("HTTP "+r.status+(et?", "+et:""))}
-  return {url:URL.createObjectURL(await r.blob())}
- }).catch(function(e){if(v&&!v.warned){v.warned=1;dbg("Voice debug: /tts failed ("+e.message+"). Using phone voice instead of Charon.")}return {text:t}})}
-function newVS(){vs={buf:"",first:true,items:[],closed:false,aborted:false,warned:0};var v=vs;v.finished=new Promise(function(r){v.fin=r});playLoop(v);return v}
+ if(ttsCache[t])return Promise.resolve({url:ttsCache[t]});
+ function once(){return fetch(WORKER+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})}).then(async function(r){
+  if(!r.ok){var et="";try{et=(await r.json()).error.message}catch(x){}var e=new Error("HTTP "+r.status+(et?", "+et:""));e.st=r.status;throw e}
+  return r.blob()})}
+ return once().catch(function(e){if(e.st==429||e.st>=500)return sleep(2000).then(once);throw e}).then(function(b){var u=URL.createObjectURL(b);ttsCache[t]=u;return {url:u}}).catch(function(e){
+  var why=/^HTTP 429/.test(e.message)?"too many requests, Worker limit":/Voice error 429/.test(e.message)?"Gemini free limit reached, wait a minute":/Voice key missing/.test(e.message)?"GEMINI_KEY is not set in Cloudflare":/Voice error (400|401|403)/.test(e.message)?"Gemini key is wrong or has no access":e.message;
+  if(v&&!v.warned){v.warned=1;dbg("\u26A0 Charon voice failed ("+why+"). Using the phone's voice instead. ["+e.message+"]","warn")}
+  vstat("Phone voice (Charon failed: "+why+")");return {text:t}})}
+function newVS(){vs={buf:"",first:false,items:[],closed:false,aborted:false,warned:0};var v=vs;v.finished=new Promise(function(r){v.fin=r});playLoop(v);return v}
 function vsFeed(c){var v=vs;if(!v||v.aborted)return;v.buf+=c;
  if(v.first){var m=v.buf.match(/^([\s\S]*?[.!?\u0964\n])(\s|$)/);if(m&&m[1].trim().length>=15){v.items.push(ttsFetch(m[1]));v.buf=v.buf.slice(m[0].length);v.first=false}}}
 function vsClose(){var v=vs;if(!v||v.closed)return;if(v.buf.trim()&&!v.aborted)v.items.push(ttsFetch(v.buf));v.buf="";v.closed=true}
 function vsAbort(){if(vs){vs.aborted=true;vs.closed=true}try{player.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
 function playOne(r){return new Promise(function(res){
  if(r.url){player.onended=res;player.onerror=res;player.src=r.url;player.play().catch(res)}
- else{try{var u=new SpeechSynthesisUtterance(r.text);u.lang=vlang;u.onend=res;u.onerror=res;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(res,15000)}catch(e){res()}}})}
-async function playLoop(v){var i=0;while(!v.aborted){if(i<v.items.length){var r=await v.items[i++];if(v.aborted)break;vstat("Veenix is speaking... tap send to skip");await playOne(r)}else if(v.closed)break;else await sleep(40)}v.fin()}
+ else{try{var u=new SpeechSynthesisUtterance(r.text);u.lang=hint?vl():"";u.onend=res;u.onerror=res;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(res,15000)}catch(e){res()}}})}
+async function playLoop(v){var i=0;while(!v.aborted){if(i<v.items.length){var r=await v.items[i++];if(v.aborted)break;if(r.url)vstat("Veenix is speaking... tap send to skip");await playOne(r)}else if(v.closed)break;else await sleep(40)}v.fin()}
 var amp=0,speechOn=false,actUntil=0,heard="";
 function vstat(t){var e=document.getElementById("vstat");if(e)e.textContent=t||""}
 var arr128=null;
@@ -132,7 +141,8 @@ function draw(){
    h=Math.min(h,H);c.fillRect(i*10,(H-h)/2,5,h)}
   raf=requestAnimationFrame(f)}
  cancelAnimationFrame(raf);f()}
-var lis=null,proc=null,floor=null,thr=0.04,useSR=false,micErr="",AC=window.AudioContext||window.webkitAudioContext;
+var VOCAB=["Veenix","Polosys Technologies","Muhammad Rafi","Morayur","Mumtasim"];
+var lis=null,proc=null,floor=null,thr=0.04,calN=0,calS=0,gring=[],firstL=true,idleT=0,useSR=false,micErr="",AC=window.AudioContext||window.webkitAudioContext;
 function mrOK(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&AC)}
 async function ensureMic(){
  if(stream&&actx)return true;
@@ -147,9 +157,11 @@ async function ensureMic(){
 function stopMeter(){try{if(proc){proc.onaudioprocess=null;proc.disconnect()}}catch(e){}try{if(stream)stream.getTracks().forEach(function(t){t.stop()})}catch(e){}try{if(actx)actx.close()}catch(e){}proc=null;stream=null;actx=null;an=null}
 function onFrame(e){
  var d=e.inputBuffer.getChannelData(0),n=d.length,sum=0,i;for(i=0;i<n;i++)sum+=d[i]*d[i];
- var rms=Math.sqrt(sum/n);if(!lis)return;
- var L=lis,fm=n/actx.sampleRate*1000,cp=new Float32Array(d);
- if(floor===null){L.cal=(L.cal||0)+1;L.cs=(L.cs||0)+rms;if(L.cal>=12){floor=L.cs/12;thr=Math.max(.035,floor*2.5+.012)}L.ring.push(cp);if(L.ring.length>10)L.ring.shift();return}
+ var rms=Math.sqrt(sum/n),cp=new Float32Array(d);
+ if(conv&&!lis){gring.push(cp);if(gring.length>12)gring.shift()}
+ if(floor===null&&conv&&rms<thr){calN++;calS+=rms;if(calN>=10){floor=calS/calN;thr=Math.max(.035,floor*2.5+.012)}}
+ if(!lis)return;
+ var L=lis,fm=n/actx.sampleRate*1000;
  if(L.state=="wait"){
   L.ring.push(cp);if(L.ring.length>10)L.ring.shift();
   if(rms>thr){L.cnt++}else{L.cnt=0;floor=floor*.95+rms*.05;thr=Math.max(.035,floor*2.5+.012)}
@@ -177,7 +189,9 @@ function finish(action){
 async function transcribe(blob,action){
  var text="";
  try{
-  var r=await fetch(WORKER+"/stt",{method:"POST",headers:{"Content-Type":"audio/wav"},body:blob});
+  var ab=new Uint8Array(await blob.arrayBuffer()),bs="";for(var bi=0;bi<ab.length;bi+=32768)bs+=String.fromCharCode.apply(null,ab.subarray(bi,bi+32768));
+  var ctx=hist.slice(-2).map(function(h){return (h.role=="user"?"User: ":"Veenix: ")+String(h.content).slice(0,250)});
+  var r=await fetch(WORKER+"/stt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:btoa(bs),lang:hint,context:ctx,names:VOCAB})});
   if(!r.ok){var et="";try{et=(await r.json()).error.message}catch(x){}throw new Error("HTTP "+r.status+(et?", "+et:""))}
   text=((await r.json()).text||"").trim()
  }catch(e){
@@ -188,20 +202,20 @@ async function transcribe(blob,action){
  if(!text){vstat("Did not catch that. Speak again.");if(conv)listen();return}
  q.value=text;
  if(action=="stop"){q.focus();return}
- vstat("Thinking...");go(true)}
-function endConv(m){mode=m;conv=false;lis=null;vsAbort();vbar.classList.remove("on");document.getElementById("vstat").classList.remove("on");cancelAnimationFrame(raf);stopMeter();if(rec){try{rec.stop()}catch(e){}}}
+ vstat("Heard: "+text);go(true)}
+function endConv(m){mode=m;conv=false;lis=null;vsAbort();vbar.classList.remove("on");document.getElementById("vstat").classList.remove("on");cancelAnimationFrame(raf);clearTimeout(idleT);idleT=setTimeout(function(){if(!conv)stopMeter()},120000);if(rec){try{rec.stop()}catch(e){}}}
 document.getElementById("vx").onclick=function(){endConv("cancel");q.value=""};
 document.getElementById("vst").onclick=function(){if(lis&&lis.state=="speech")finish("stop");endConv("stop")};
 document.getElementById("vsd").onclick=function(){if(lis){if(lis.state!="speech"){vstat("Nothing heard yet. Speak, then tap send.");return}finish("send")}else if(rec){if(!heard.trim()){vstat("Nothing heard yet. Speak, then tap send.");return}mode="send";try{rec.stop()}catch(e){}}else{vsAbort()}};
 function listen(){
  if(!conv||rec||lis)return;
- if(!useSR&&stream&&actx){lis={state:"wait",ring:[],chunks:[],cnt:0};vstat("Listening... speak now");return}
+ if(!useSR&&stream&&actx){lis={state:"wait",ring:firstL?gring.slice():[],chunks:[],cnt:0};firstL=false;vstat("Listening... speak now");return}
  if(!SR){endConv("cancel");return}
  listenSR()}
 function listenSR(){
  if(!conv||rec)return;
  var fatal=false,started=false;heard="";speechOn=false;actUntil=0;
- rec=new SR();rec.lang=vlang;rec.interimResults=true;rec.continuous=false;mode="send";var me=rec;
+ rec=new SR();rec.lang=vl();rec.interimResults=true;rec.continuous=false;mode="send";var me=rec;
  vstat("Starting mic...");
  var wd=setTimeout(function(){if(!started&&rec===me)vstat("Mic is not starting. Click the lock icon in the address bar, allow Microphone, and close other apps using the mic.")},4000);
  rec.onaudiostart=function(){started=true;vstat("Listening... speak now")};
@@ -221,7 +235,7 @@ mic.onclick=function(){
  if(conv)return;
  player.src=SILENT;player.play().catch(function(){});try{player.pause()}catch(e){}
  try{speechSynthesis.cancel()}catch(e){}
- conv=true;q.value="";vbar.classList.add("on");document.getElementById("vstat").classList.add("on");draw();vstat("Starting mic...");
+ conv=true;firstL=true;gring=[];clearTimeout(idleT);q.value="";vbar.classList.add("on");document.getElementById("vstat").classList.add("on");draw();vstat("Starting mic...");
  (async function(){
   if(!useSR&&mrOK()){
    var ok=await ensureMic();
