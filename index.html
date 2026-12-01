@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veenix AI - free AI chatbot</title>
+<meta name="description" content="Veenix AI is a free, fast AI chatbot. Ask anything, get quick answers and YouTube tutorial videos. Sign in with Google to save your chats.">
+<link rel="canonical" href="https://abdullahbinrafi71-wq.github.io/VEENIX-AI/">
+<meta name="robots" content="index,follow">
+<!-- GOOGLE-SITE-VERIFICATION TAG GOES ON THE NEXT LINE (replace this comment) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veenix AI">
+<meta property="og:title" content="Veenix AI - free AI chatbot">
+<meta property="og:description" content="Veenix AI is a free, fast AI chatbot. Ask anything, get quick answers and YouTube tutorial videos. Sign in with Google to save your chats.">
+<meta property="og:url" content="https://abdullahbinrafi71-wq.github.io/VEENIX-AI/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Veenix AI","alternateName":"Veenix","url":"https://abdullahbinrafi71-wq.github.io/VEENIX-AI/"}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b0b14;color:#eee;height:100vh;display:flex;flex-direction:column}
+header{padding:14px 18px;background:linear-gradient(90deg,#6d28d9,#db2777);font-size:22px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+header small{font-weight:400;font-size:12px;opacity:.85;display:block}
+button{cursor:pointer}
+.hb{background:#0004;color:#fff;border:1px solid #fff6;border-radius:8px;padding:6px 10px}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 14px;border-radius:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.u{align-self:flex-end;background:#6d28d9}.b{align-self:flex-start;background:#1e1e30}
+.t{opacity:.6;font-style:italic}
+form{display:flex;gap:8px;padding:12px;background:#12121f}
+textarea{flex:1;resize:none;height:46px;border-radius:12px;border:1px solid #333;background:#1b1b2c;color:#fff;padding:12px;font:inherit}
+#send{background:#db2777;color:#fff;border:0;border-radius:12px;padding:0 20px;font-weight:700}
+#send:disabled{opacity:.5}
+.yt{align-self:flex-start;max-width:85%;background:#1e1e30;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;min-width:260px}.yt a.w{background:#ff0000;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 14px;text-align:center}
+.av{width:26px;height:26px;border-radius:50%;vertical-align:middle;margin-right:6px}#who{font-size:12px;margin-right:6px}
+</style></head><body>
+<header><div>Veenix AI<small>Your own AI chatbot</small></div><span><span id="who"></span><button id="login" type="button" class="hb" style="display:none">Sign in with Google</button> <button id="logout" type="button" class="hb" style="display:none">Sign out</button> <button id="ytkey" type="button" class="hb" style="display:none">YT Key</button> <button id="clear" type="button" class="hb">New chat</button></span></header>
+<div id="chat"></div>
+<noscript>Veenix AI is a free AI chatbot. Please enable JavaScript to chat.</noscript>
+<form id="f"><textarea id="q" placeholder="Ask Veenix anything..." autofocus></textarea><button id="send">Send</button></form>
+<script>
+var SYSTEM="You are Veenix, a friendly, helpful AI assistant. Reply in 1 to 3 short sentences unless asked for more. If the user writes in Malayalam or Manglish, reply in the same style.";
+var chat=document.getElementById("chat"),q=document.getElementById("q"),send=document.getElementById("send");
+var hist=JSON.parse(localStorage.getItem("veenix_hist")||"[]");
+function add(role,text,cls){var d=document.createElement("div");d.className="m "+(role=="user"?"u":"b")+(cls?" "+cls:"");d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function save(){localStorage.setItem("veenix_hist",JSON.stringify(hist.slice(-20)))}
+if(hist.length){hist.forEach(function(h){add(h.role,h.content)})}else{add("assistant","Hi, I am Veenix. Ask me anything!")}
+function sleep(ms){return new Promise(function(s){setTimeout(s,ms)})}
+function fail(node,txt){node.className="m b";node.textContent=txt}
+var WORKER="https://veenix.abdullahbinrafi71.workers.dev";
+var MODELS=["openai/gpt-oss-20b","openai/gpt-oss-120b","llama-3.3-70b-versatile","llama-3.1-8b-instant"];
+var best=0;
+async function errText(r){var t="";try{t=await r.text();var j=JSON.parse(t);t=(j.error&&j.error.message)||t}catch(e){}return "HTTP "+r.status+(t?": "+String(t).slice(0,200):"")}
+async function ask(text,node){
+ if(WORKER.indexOf("PASTE_")==0){fail(node,"Setup not finished: the Worker link is missing in the page code.");return}
+ hist.push({role:"user",content:text});
+ var msgs=[{role:"system",content:SYSTEM}].concat(hist.slice(-10)),lastErr="";
+ for(var mi=best;mi<MODELS.length;mi++){
+  var model=MODELS[mi];
+  for(var i=0;i<2;i++){
+   try{
+    var r=await fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:model,max_tokens:/gpt-oss/.test(model)?1200:600,messages:msgs})});
+    if(r.status==429){var ra=parseInt(r.headers.get("retry-after")||"5",10);if(ra>20||i==1){lastErr=await errText(r);break}
+     for(var k=ra+1;k>0;k--){node.textContent="Slow down, retrying in "+k+" s...";await sleep(1000)}continue}
+    if(!r.ok){lastErr=model+" - "+await errText(r);break}
+    var rd=r.body.getReader(),dec=new TextDecoder(),buf="",out="";node.className="m b";node.textContent="";
+    while(true){var x=await rd.read();if(x.done)break;buf+=dec.decode(x.value,{stream:true});
+     var lines=buf.split("\n");buf=lines.pop();
+     for(var L of lines){L=L.trim();if(L.indexOf("data:")!=0)continue;var d=L.slice(5).trim();if(d=="[DONE]")continue;
+      try{var j=JSON.parse(d);var c=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;if(c){out+=c;node.textContent=out;chat.scrollTop=chat.scrollHeight}}catch(e){}}}
+    if(out){best=mi;hist.push({role:"assistant",content:out});save();return}
+    lastErr=model+" - empty reply";break;
+   }catch(e){lastErr=model+" - "+e.message;if(i==1)break;await sleep(1000)}
+  }
+ }
+ hist.pop();fail(node,"Sorry, no reply. "+lastErr)
+}
+var VID=/\b(video|videos|vid|vids|youtube|yt|tutorial|tutorials|watch)\b|വീഡിയോ/i;
+function topic(t){var s=t.replace(/[?!.]+/g," ");
+ s=s.replace(/\b(can|could|will|would)\s+(you|u)\b/ig," ").replace(/\b(please|pls|plz|give|show|send|find|get|play|me|us|i|want|need|to|a|an|the|of|on|for|about|some|any|q|quick|short|youtube|yt|videos?|vids?|tutorials?|watch|how|do|does|can|you|u|my)\b/ig," ");
+ s=s.replace(/\s+/g," ").trim();return s}
+function ytLinks(t){var tp=topic(t);var full=/\bhow\b/i.test(t)?"how to "+tp:tp;if(!tp)full=t.trim();return{topic:full,q:full+" tutorial"}}
+function ytKey(){return localStorage.getItem("veenix_yt_key")||""}
+document.getElementById("ytkey").onclick=function(){var k=prompt("Optional: paste a YouTube Data API key to play videos right here. Leave empty to remove it.");if(k===null)return;k=k.trim();if(k){localStorage.setItem("veenix_yt_key",k);add("assistant","YouTube key saved.")}else{localStorage.removeItem("veenix_yt_key");add("assistant","YouTube key removed.")}};
+async function ytId(qs){var k=ytKey();if(!k)return null;try{var r=await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=1&q="+encodeURIComponent(qs)+"&key="+encodeURIComponent(k));if(!r.ok)return null;var j=await r.json();return j.items&&j.items[0]&&j.items[0].id&&j.items[0].id.videoId||null}catch(e){return null}}
+async function videoReply(t,node){
+ var L=ytLinks(t),url="https://www.youtube.com/results?search_query="+encodeURIComponent(L.q);
+ var id=await ytId(L.q);
+ node.className="yt";node.textContent="";
+ var p=document.createElement("div");p.textContent="Here is a YouTube tutorial for: "+L.topic;node.appendChild(p);
+ var a=document.createElement("a");a.className="w";a.target="_blank";a.rel="noopener";
+ if(id){var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+id;f.allowFullscreen=true;f.setAttribute("allow","encrypted-media; picture-in-picture; fullscreen");node.appendChild(f);a.href="https://www.youtube.com/watch?v="+id;a.textContent="Open on YouTube"}
+ else{a.href=url;a.textContent="\u25B6 Watch \""+L.topic+"\" videos on YouTube"}
+ node.appendChild(a);
+ hist.push({role:"user",content:t});hist.push({role:"assistant",content:"(Showed YouTube tutorial link for "+L.topic+")"});save();chat.scrollTop=chat.scrollHeight}
+function go(){if(send.disabled)return;var t=q.value.trim();if(!t)return;q.value="";add("user",t);send.disabled=true;var w=add("assistant","Veenix is thinking...","t");(VID.test(t)?videoReply(t,w):ask(t,w)).then(function(){chat.scrollTop=chat.scrollHeight;send.disabled=false;q.focus()})}
+document.getElementById("f").onsubmit=function(e){e.preventDefault();go()};
+q.addEventListener("keydown",function(e){if((e.key=="Enter"||e.keyCode==13)&&!e.shiftKey&&!e.isComposing){e.preventDefault();go()}});
+q.addEventListener("beforeinput",function(e){if(e.inputType=="insertLineBreak"&&!e.shiftKey){e.preventDefault();go()}});
+document.getElementById("clear").onclick=function(){hist=[];save();chat.innerHTML="";add("assistant","New chat. Ask me anything!")};
+</script><script type="module">
+var FIREBASE_CONFIG={apiKey:"AIzaSyDOHtN8g7rZTKydN9PCotZeRg-B4GAkx48",authDomain:"veenix.firebaseapp.com",projectId:"veenix",appId:"1:517050367062:web:908750a7bb9c252f728ff7"};
+(async function(){
+ if(FIREBASE_CONFIG.apiKey.indexOf("PASTE")==0&&!window.__FB_MOCK)return;
+ var $=function(i){return document.getElementById(i)},fb,user=null;
+ try{
+  if(window.__FB_MOCK)fb=window.__FB_MOCK;else{
+   var V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
+   var a=await import(B+"firebase-app.js"),au=await import(B+"firebase-auth.js"),fs=await import(B+"firebase-firestore.js");
+   var app=a.initializeApp(FIREBASE_CONFIG);
+   fb={auth:au.getAuth(app),onAuth:au.onAuthStateChanged,popup:function(){return au.signInWithPopup(fb.auth,new au.GoogleAuthProvider())},redirect:function(){return au.signInWithRedirect(fb.auth,new au.GoogleAuthProvider())},out:function(){return au.signOut(fb.auth)},
+    load:async function(u){var d=await fs.getDoc(fs.doc(fs.getFirestore(app),"users",u,"chat","main"));return d.exists()?d.data().hist:null},
+    store:function(u,h){return fs.setDoc(fs.doc(fs.getFirestore(app),"users",u,"chat","main"),{hist:h,updated:Date.now()})}}}
+ }catch(e){return}
+ $("login").style.display="";
+ $("login").onclick=async function(){try{await fb.popup()}catch(e){if(e&&/popup|cancelled/i.test(e.code||e.message)&&!/cancelled-popup-request|popup-closed/.test(e.code||"")){try{await fb.redirect()}catch(x){}}else if(e&&e.code!="auth/popup-closed-by-user"){add("assistant","Sign in failed: "+(e.code||e.message))}}};
+ $("logout").onclick=function(){fb.out()};
+ var oldSave=window.save;
+ window.save=function(){oldSave();if(user){var h=hist.slice(-20);Promise.resolve(fb.store(user.uid,h)).catch(function(e){add("assistant","Could not save history online: "+(e.code||e.message))})}};
+ fb.onAuth(fb.auth,async function(u){
+  user=u;$("login").style.display=u?"none":"";$("logout").style.display=u?"":"none";
+  var w=$("who");w.textContent="";
+  if(u){if(u.photoURL){var im=document.createElement("img");im.className="av";im.src=u.photoURL;im.referrerPolicy="no-referrer";w.appendChild(im)}w.appendChild(document.createTextNode((u.displayName||u.email||"").split(" ")[0]));
+   try{var h=await fb.load(u.uid);if(h&&h.length){window.hist=h;chat.innerHTML="";h.forEach(function(x){add(x.role,x.content)})}else if(hist.length){fb.store(u.uid,hist.slice(-20))}}catch(e){add("assistant","Could not load history: "+(e.code||e.message))}}
+ });
+})();
+</script>
+</body></html>
