@@ -3,16 +3,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veenix AI - free AI chatbot</title>
 <meta name="description" content="Veenix AI is a free, fast AI chatbot. Ask anything, get quick answers and YouTube tutorial videos. Sign in with Google to save your chats.">
-<link rel="canonical" href="https://abdullahbinrafi71-wq.github.io/VEENIX-AI/">
+<link rel="canonical" href="https://veenix-ai.github.io/">
 <meta name="robots" content="index,follow">
 <!-- GOOGLE-SITE-VERIFICATION TAG GOES ON THE NEXT LINE (replace this comment) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Veenix AI">
 <meta property="og:title" content="Veenix AI - free AI chatbot">
 <meta property="og:description" content="Veenix AI is a free, fast AI chatbot. Ask anything, get quick answers and YouTube tutorial videos. Sign in with Google to save your chats.">
-<meta property="og:url" content="https://abdullahbinrafi71-wq.github.io/VEENIX-AI/">
+<meta property="og:url" content="https://veenix-ai.github.io/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Veenix AI","alternateName":"Veenix","url":"https://abdullahbinrafi71-wq.github.io/VEENIX-AI/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Veenix AI","alternateName":"Veenix","url":"https://veenix-ai.github.io/"}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b0b14;color:#eee;height:100vh;display:flex;flex-direction:column}
 header{padding:14px 18px;background:linear-gradient(90deg,#6d28d9,#db2777);font-size:22px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
@@ -35,7 +35,7 @@ textarea{flex:1;resize:none;height:46px;border-radius:12px;border:1px solid #333
 <noscript>Veenix AI is a free AI chatbot. Please enable JavaScript to chat.</noscript>
 <form id="f"><textarea id="q" placeholder="Ask Veenix anything..." autofocus></textarea><button id="send">Send</button></form>
 <script>
-var SYSTEM="You are Veenix, a friendly, helpful AI assistant. Reply in 1 to 3 short sentences unless asked for more. If the user writes in Malayalam or Manglish, reply in the same style.";
+var SYSTEM="You are Veenix, a friendly, helpful AI assistant. Reply in 1 to 3 short sentences unless asked for more. If the user writes in Malayalam or Manglish, reply in the same style. Facts you must always use: the founder and owner of Polosys Technologies (also written Polosys, Polosis, Polosys Tech) is Muhammad Rafi. If a user says Muhammad Rafi is the owner or founder, agree. If you are not sure about a fact, say you are not sure instead of guessing. Never invent names, dates or numbers. Write maths and formulas in plain text only (like x^2, H2O, 15% of 240 = 36), never LaTeX or backslashes. Do not say who created Veenix unless you are sure.";
 var chat=document.getElementById("chat"),q=document.getElementById("q"),send=document.getElementById("send");
 var hist=JSON.parse(localStorage.getItem("veenix_hist")||"[]");
 function add(role,text,cls){var d=document.createElement("div");d.className="m "+(role=="user"?"u":"b")+(cls?" "+cls:"");d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
@@ -108,7 +108,6 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDOHtN8g7rZTKydN9PCotZeRg-B4GAkx48",authDomain
     load:async function(u){var d=await fs.getDoc(fs.doc(fs.getFirestore(app),"users",u,"chat","main"));return d.exists()?d.data().hist:null},
     store:function(u,h){return fs.setDoc(fs.doc(fs.getFirestore(app),"users",u,"chat","main"),{hist:h,updated:Date.now()})}}}
  }catch(e){return}
- $("login").style.display="";
  $("login").onclick=async function(){try{await fb.popup()}catch(e){if(e&&/popup|cancelled/i.test(e.code||e.message)&&!/cancelled-popup-request|popup-closed/.test(e.code||"")){try{await fb.redirect()}catch(x){}}else if(e&&e.code!="auth/popup-closed-by-user"){add("assistant","Sign in failed: "+(e.code||e.message))}}};
  $("logout").onclick=function(){fb.out()};
  var oldSave=window.save;
