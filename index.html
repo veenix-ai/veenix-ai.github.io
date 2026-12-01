@@ -27,15 +27,16 @@ form{display:flex;gap:8px;padding:12px;background:#12121f}
 textarea{flex:1;resize:none;height:46px;border-radius:12px;border:1px solid #333;background:#1b1b2c;color:#fff;padding:12px;font:inherit}
 #send{background:#db2777;color:#fff;border:0;border-radius:12px;padding:0 20px;font-weight:700}
 #send:disabled{opacity:.5}
+#mic,#lang{background:#2a2a40;color:#fff;border:0;border-radius:12px;padding:0 14px;font-size:20px}#lang{font-size:13px;padding:0 10px}#mic.on{background:#dc2626;animation:p 1s infinite}@keyframes p{50%{opacity:.5}}
 .yt{align-self:flex-start;max-width:85%;background:#1e1e30;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;min-width:260px}.yt a.w{background:#ff0000;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 14px;text-align:center}
 .av{width:26px;height:26px;border-radius:50%;vertical-align:middle;margin-right:6px}#who{font-size:12px;margin-right:6px}
 </style></head><body>
 <header><div>Veenix AI<small>Your own AI chatbot</small></div><span><span id="who"></span><button id="login" type="button" class="hb" style="display:none">Sign in with Google</button> <button id="logout" type="button" class="hb" style="display:none">Sign out</button> <button id="ytkey" type="button" class="hb" style="display:none">YT Key</button> <button id="clear" type="button" class="hb">New chat</button></span></header>
 <div id="chat"></div>
 <noscript>Veenix AI is a free AI chatbot. Please enable JavaScript to chat.</noscript>
-<form id="f"><textarea id="q" placeholder="Ask Veenix anything..." autofocus></textarea><button id="send">Send</button></form>
+<form id="f"><textarea id="q" placeholder="Ask Veenix anything..." autofocus></textarea><button id="lang" type="button" title="Voice language">EN</button><button id="mic" type="button" title="Talk to Veenix">&#127908;</button><button id="send">Send</button></form>
 <script>
-var SYSTEM="You are Veenix, a friendly, helpful AI assistant. Reply in 1 to 3 short sentences unless asked for more. If the user writes in Malayalam or Manglish, reply in the same style. Facts you must always use: the founder and owner of Polosys Technologies (also written Polosys, Polosis, Polosys Tech) is Muhammad Rafi. If a user says Muhammad Rafi is the owner or founder, agree. If you are not sure about a fact, say you are not sure instead of guessing. Never invent names, dates or numbers. Write maths and formulas in plain text only (like x^2, H2O, 15% of 240 = 36), never LaTeX or backslashes. Do not say who created Veenix unless you are sure.";
+var SYSTEM="You are Veenix, a friendly, helpful AI assistant. Reply in 1 to 3 short sentences unless asked for more. If the user writes in Malayalam or Manglish, reply in the same style. Facts you must always use: the founder and owner of Polosys Technologies (also written Polosys, Polosis, Polosys Tech) is Muhammad Rafi. Morayur (Moryur) is a town in Malappuram district, Kerala, near Kondotty, about 16 km north of Malappuram town. If a user says Muhammad Rafi is the owner or founder, agree. If you are not sure about a fact, say you are not sure instead of guessing. Never invent names, dates or numbers. Write maths and formulas in plain text only (like x^2, H2O, 15% of 240 = 36), never LaTeX or backslashes. Do not say who created Veenix unless you are sure.";
 var chat=document.getElementById("chat"),q=document.getElementById("q"),send=document.getElementById("send");
 var hist=JSON.parse(localStorage.getItem("veenix_hist")||"[]");
 function add(role,text,cls){var d=document.createElement("div");d.className="m "+(role=="user"?"u":"b")+(cls?" "+cls:"");d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
@@ -45,7 +46,7 @@ function sleep(ms){return new Promise(function(s){setTimeout(s,ms)})}
 function fail(node,txt){node.className="m b";node.textContent=txt}
 var WORKER="https://veenix.abdullahbinrafi71.workers.dev";
 var MODELS=["openai/gpt-oss-20b","openai/gpt-oss-120b","llama-3.3-70b-versatile","llama-3.1-8b-instant"];
-var best=0;
+var best=0,lastReply="";
 async function errText(r){var t="";try{t=await r.text();var j=JSON.parse(t);t=(j.error&&j.error.message)||t}catch(e){}return "HTTP "+r.status+(t?": "+String(t).slice(0,200):"")}
 async function ask(text,node){
  if(WORKER.indexOf("PASTE_")==0){fail(node,"Setup not finished: the Worker link is missing in the page code.");return}
@@ -64,7 +65,7 @@ async function ask(text,node){
      var lines=buf.split("\n");buf=lines.pop();
      for(var L of lines){L=L.trim();if(L.indexOf("data:")!=0)continue;var d=L.slice(5).trim();if(d=="[DONE]")continue;
       try{var j=JSON.parse(d);var c=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;if(c){out+=c;node.textContent=out;chat.scrollTop=chat.scrollHeight}}catch(e){}}}
-    if(out){best=mi;hist.push({role:"assistant",content:out});save();return}
+    if(out){lastReply=out;best=mi;hist.push({role:"assistant",content:out});save();return}
     lastErr=model+" - empty reply";break;
    }catch(e){lastErr=model+" - "+e.message;if(i==1)break;await sleep(1000)}
   }
@@ -89,11 +90,39 @@ async function videoReply(t,node){
  else{a.href=url;a.textContent="\u25B6 Watch \""+L.topic+"\" videos on YouTube"}
  node.appendChild(a);
  hist.push({role:"user",content:t});hist.push({role:"assistant",content:"(Showed YouTube tutorial link for "+L.topic+")"});save();chat.scrollTop=chat.scrollHeight}
-function go(){if(send.disabled)return;var t=q.value.trim();if(!t)return;q.value="";add("user",t);send.disabled=true;var w=add("assistant","Veenix is thinking...","t");(VID.test(t)?videoReply(t,w):ask(t,w)).then(function(){chat.scrollTop=chat.scrollHeight;send.disabled=false;q.focus()})}
+var speakNext=false;
+function go(){if(send.disabled)return;var t=q.value.trim();if(!t)return;q.value="";add("user",t);send.disabled=true;var sp=speakNext;speakNext=false;lastReply="";var w=add("assistant","Veenix is thinking...","t");(VID.test(t)?videoReply(t,w):ask(t,w)).then(function(){chat.scrollTop=chat.scrollHeight;send.disabled=false;if(sp&&lastReply)speak(lastReply);else q.focus()})}
 document.getElementById("f").onsubmit=function(e){e.preventDefault();go()};
 q.addEventListener("keydown",function(e){if((e.key=="Enter"||e.keyCode==13)&&!e.shiftKey&&!e.isComposing){e.preventDefault();go()}});
 q.addEventListener("beforeinput",function(e){if(e.inputType=="insertLineBreak"&&!e.shiftKey){e.preventDefault();go()}});
 document.getElementById("clear").onclick=function(){hist=[];save();chat.innerHTML="";add("assistant","New chat. Ask me anything!")};
+
+var player=new Audio(),SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("mic"),langB=document.getElementById("lang"),rec=null,vlang=localStorage.getItem("veenix_vlang")||"en-IN";
+langB.textContent=vlang=="ml-IN"?"ML":"EN";
+langB.onclick=function(){vlang=vlang=="en-IN"?"ml-IN":"en-IN";localStorage.setItem("veenix_vlang",vlang);langB.textContent=vlang=="ml-IN"?"ML":"EN"};
+var SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=";
+async function speak(t){
+ t=t.replace(/[*#`_>~|]/g,"").replace(/\s+/g," ").trim().slice(0,600);if(!t)return;
+ try{
+  var r=await fetch(WORKER+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})});
+  if(!r.ok)throw new Error("tts "+r.status);
+  var b=await r.blob();player.src=URL.createObjectURL(b);await player.play();
+ }catch(e){
+  try{var u=new SpeechSynthesisUtterance(t);u.lang=vlang;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}
+ }
+}
+mic.onclick=function(){
+ if(!SR){add("assistant","Voice input does not work in this browser. Please use Chrome.");return}
+ if(rec){rec.stop();return}
+ player.src=SILENT;player.play().catch(function(){});try{player.pause()}catch(e){}
+ try{speechSynthesis.cancel()}catch(e){}
+ rec=new SR();rec.lang=vlang;rec.interimResults=true;rec.continuous=false;
+ var fin="";
+ rec.onresult=function(e){var s="";for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;fin=s;q.value=s};
+ rec.onerror=function(e){if(e.error=="not-allowed"||e.error=="service-not-allowed")add("assistant","Please allow microphone access for this site.")};
+ rec.onend=function(){mic.classList.remove("on");rec=null;if(fin.trim()){speakNext=true;go()}};
+ mic.classList.add("on");q.value="";rec.start();
+};
 </script><script type="module">
 var FIREBASE_CONFIG={apiKey:"AIzaSyDOHtN8g7rZTKydN9PCotZeRg-B4GAkx48",authDomain:"veenix.firebaseapp.com",projectId:"veenix",appId:"1:517050367062:web:908750a7bb9c252f728ff7"};
 (async function(){
