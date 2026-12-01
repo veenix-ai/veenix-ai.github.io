@@ -27,13 +27,14 @@ form{display:flex;gap:8px;padding:12px;background:#12121f}
 textarea{flex:1;resize:none;height:46px;border-radius:12px;border:1px solid #333;background:#1b1b2c;color:#fff;padding:12px;font:inherit}
 #send{background:#db2777;color:#fff;border:0;border-radius:12px;padding:0 20px;font-weight:700}
 #send:disabled{opacity:.5}
-#mic,#lang{background:#1b1b2c;color:#c9c9e0;border:1px solid #333;border-radius:12px;padding:0 11px;display:flex;align-items:center}#lang{font-size:12px;padding:0 8px}#vbar{display:none;align-items:center;gap:10px;margin:0 12px 12px;padding:8px 10px;background:#1b1b2c;border:1px solid #333;border-radius:30px}#vbar.on{display:flex}#vbar button{width:40px;height:40px;border-radius:50%;border:0;color:#fff;flex:none;display:flex;align-items:center;justify-content:center;padding:0}#vx{background:#2a2a40}#vst{background:#2a2a40}#vsd{background:#2563eb}#vst i{display:block;width:14px;height:14px;background:#fff;border-radius:3px;margin:auto}#wave{flex:1;height:40px;min-width:0}#vtxt{font-size:11px;opacity:.6;max-width:80px;overflow:hidden;white-space:nowrap}.dbg{align-self:center;font-size:11px;opacity:.55;text-align:center}
+#mic,#lang{background:#1b1b2c;color:#c9c9e0;border:1px solid #333;border-radius:12px;padding:0 11px;display:flex;align-items:center}#lang{font-size:12px;padding:0 8px}#vbar{display:none;align-items:center;gap:10px;margin:0 12px 12px;padding:8px 10px;background:#1b1b2c;border:1px solid #333;border-radius:30px}#vbar.on{display:flex}#vbar button{width:40px;height:40px;border-radius:50%;border:0;color:#fff;flex:none;display:flex;align-items:center;justify-content:center;padding:0}#vx{background:#2a2a40}#vst{background:#2a2a40}#vsd{background:#2563eb}#vst i{display:block;width:14px;height:14px;background:#fff;border-radius:3px;margin:auto}#vstat{display:none;text-align:center;font-size:12px;color:#aaa;padding:4px 12px 0;min-height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#vstat.on{display:block}#wave{flex:1;height:40px;min-width:0}#vtxt{font-size:11px;opacity:.6;max-width:80px;overflow:hidden;white-space:nowrap}.dbg{align-self:center;font-size:11px;opacity:.55;text-align:center}
 .yt{align-self:flex-start;max-width:85%;background:#1e1e30;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;min-width:260px}.yt a.w{background:#ff0000;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 14px;text-align:center}
 .av{width:26px;height:26px;border-radius:50%;vertical-align:middle;margin-right:6px}#who{font-size:12px;margin-right:6px}
 </style></head><body>
 <header><div>Veenix AI<small>Your own AI chatbot</small></div><span><span id="who"></span><button id="login" type="button" class="hb" style="display:none">Sign in with Google</button> <button id="logout" type="button" class="hb" style="display:none">Sign out</button> <button id="ytkey" type="button" class="hb" style="display:none">YT Key</button> <button id="clear" type="button" class="hb">New chat</button></span></header>
 <div id="chat"></div>
 <noscript>Veenix AI is a free AI chatbot. Please enable JavaScript to chat.</noscript>
+<div id="vstat"></div>
 <div id="vbar"><button id="vx" type="button" title="Cancel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><canvas id="wave"></canvas><button id="vst" type="button" title="Stop"><i></i></button><button id="vsd" type="button" title="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
 <form id="f"><textarea id="q" placeholder="Ask Veenix anything..." autofocus></textarea><button id="lang" type="button" title="Voice language">EN</button><button id="mic" type="button" title="Talk to Veenix"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="send">Send</button></form>
 <script>
@@ -117,42 +118,116 @@ function vsAbort(){if(vs){vs.aborted=true;vs.closed=true}try{player.pause()}catc
 function playOne(r){return new Promise(function(res){
  if(r.url){player.onended=res;player.onerror=res;player.src=r.url;player.play().catch(res)}
  else{try{var u=new SpeechSynthesisUtterance(r.text);u.lang=vlang;u.onend=res;u.onerror=res;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(res,15000)}catch(e){res()}}})}
-async function playLoop(v){var i=0;while(!v.aborted){if(i<v.items.length){var r=await v.items[i++];if(v.aborted)break;await playOne(r)}else if(v.closed)break;else await sleep(40)}v.fin()}
+async function playLoop(v){var i=0;while(!v.aborted){if(i<v.items.length){var r=await v.items[i++];if(v.aborted)break;vstat("Veenix is speaking... tap send to skip");await playOne(r)}else if(v.closed)break;else await sleep(40)}v.fin()}
+var amp=0,speechOn=false,actUntil=0,heard="";
+function vstat(t){var e=document.getElementById("vstat");if(e)e.textContent=t||""}
+var arr128=null;
 function draw(){
- var c=cv.getContext("2d"),W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2,n=Math.floor(W/10),arr=an?new Uint8Array(an.frequencyBinCount):null;
- function f(){c.clearRect(0,0,W,H);c.fillStyle="#cfcfe8";
-  for(var i=0;i<n;i++){var h;
-   if(an){an.getByteFrequencyData(arr);h=4+arr[Math.floor(i*arr.length/n/2)]/255*(H-8)*1.2}
-   else{h=6+Math.abs(Math.sin(Date.now()/150+i*.5))*H*.5*Math.abs(Math.sin(Date.now()/700+i))}
+ var c=cv.getContext("2d"),W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2,n=Math.floor(W/10);
+ function f(){c.clearRect(0,0,W,H);c.fillStyle="#cfcfe8";var now=Date.now();
+  var talking=lis?lis.state=="speech":(rec&&(speechOn||now<actUntil));amp+=((talking?1:0)-amp)*.3;
+  var haveF=!!(an&&lis);if(haveF){if(!arr128||arr128.length!=an.frequencyBinCount)arr128=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(arr128)}
+  for(var i=0;i<n;i++){var h=4;
+   if(amp>.06){var v=haveF?Math.min(1,arr128[Math.floor(i*arr128.length*.6/n)]/170):Math.abs(Math.sin(now/130+i*.6)*Math.sin(now/420+i*.23));h=4+amp*(H-10)*(.12+.88*v)}
    h=Math.min(h,H);c.fillRect(i*10,(H-h)/2,5,h)}
   raf=requestAnimationFrame(f)}
  cancelAnimationFrame(raf);f()}
-async function startMeter(){
- try{stream=await navigator.mediaDevices.getUserMedia({audio:true});actx=new (window.AudioContext||window.webkitAudioContext)();an=actx.createAnalyser();an.fftSize=128;actx.createMediaStreamSource(stream).connect(an);if(conv)draw()}catch(e){an=null}}
-function stopMeter(){cancelAnimationFrame(raf);try{if(stream)stream.getTracks().forEach(function(t){t.stop()})}catch(e){}try{if(actx)actx.close()}catch(e){}stream=null;actx=null;an=null}
-function endConv(m){mode=m;conv=false;vsAbort();vbar.classList.remove("on");stopMeter();if(rec){try{rec.stop()}catch(e){}}}
+var lis=null,proc=null,floor=null,thr=0.04,useSR=false,micErr="",AC=window.AudioContext||window.webkitAudioContext;
+function mrOK(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&AC)}
+async function ensureMic(){
+ if(stream&&actx)return true;
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});
+  actx=new AC();if(actx.resume)await actx.resume();
+  var src=actx.createMediaStreamSource(stream);an=actx.createAnalyser();an.fftSize=256;src.connect(an);
+  proc=actx.createScriptProcessor(2048,1,1);proc.onaudioprocess=onFrame;
+  var z=actx.createGain();z.gain.value=0;src.connect(proc);proc.connect(z);z.connect(actx.destination);
+  return true
+ }catch(e){micErr=(e&&e.name)||"error";stopMeter();return false}}
+function stopMeter(){try{if(proc){proc.onaudioprocess=null;proc.disconnect()}}catch(e){}try{if(stream)stream.getTracks().forEach(function(t){t.stop()})}catch(e){}try{if(actx)actx.close()}catch(e){}proc=null;stream=null;actx=null;an=null}
+function onFrame(e){
+ var d=e.inputBuffer.getChannelData(0),n=d.length,sum=0,i;for(i=0;i<n;i++)sum+=d[i]*d[i];
+ var rms=Math.sqrt(sum/n);if(!lis)return;
+ var L=lis,fm=n/actx.sampleRate*1000,cp=new Float32Array(d);
+ if(floor===null){L.cal=(L.cal||0)+1;L.cs=(L.cs||0)+rms;if(L.cal>=12){floor=L.cs/12;thr=Math.max(.035,floor*2.5+.012)}L.ring.push(cp);if(L.ring.length>10)L.ring.shift();return}
+ if(L.state=="wait"){
+  L.ring.push(cp);if(L.ring.length>10)L.ring.shift();
+  if(rms>thr){L.cnt++}else{L.cnt=0;floor=floor*.95+rms*.05;thr=Math.max(.035,floor*2.5+.012)}
+  if(L.cnt>=3){L.state="speech";L.chunks=L.ring.slice();L.ring=[];L.voiced=0;L.sil=0;L.total=0;vstat("Hearing you...")}
+ }else{
+  L.chunks.push(cp);L.total+=fm;
+  if(rms>thr){L.sil=0;L.voiced+=fm}else L.sil+=fm;
+  if(L.sil>=1000){if(L.voiced>=250)finish("auto");else{L.state="wait";L.chunks=[];L.cnt=0;vstat("Listening... speak now")}}
+  else if(L.total>=30000)finish("auto")
+ }}
+function toWav(chunks,sr){
+ var len=0,i,j;chunks.forEach(function(c){len+=c.length});
+ var all=new Float32Array(len),o=0;chunks.forEach(function(c){all.set(c,o);o+=c.length});
+ var ratio=sr/16000,m=Math.floor(len/ratio),pcm=new Int16Array(m);
+ for(i=0;i<m;i++){var a=Math.floor(i*ratio),b=Math.min(len,Math.floor((i+1)*ratio)),t=0;for(j=a;j<b;j++)t+=all[j];var v=t/Math.max(1,b-a);v=Math.max(-1,Math.min(1,v*2));pcm[i]=v<0?v*32768:v*32767}
+ var buf=new ArrayBuffer(44+m*2),dv=new DataView(buf);
+ function w(p,s){for(var k=0;k<s.length;k++)dv.setUint8(p+k,s.charCodeAt(k))}
+ w(0,"RIFF");dv.setUint32(4,36+m*2,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,16000,true);dv.setUint32(28,32000,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,m*2,true);
+ new Int16Array(buf,44).set(pcm);
+ return new Blob([buf],{type:"audio/wav"})}
+function finish(action){
+ var L=lis;if(!L)return;lis=null;
+ if(action=="cancel"||!L.chunks.length)return;
+ vstat("Transcribing...");transcribe(toWav(L.chunks,actx?actx.sampleRate:48000),action)}
+async function transcribe(blob,action){
+ var text="";
+ try{
+  var r=await fetch(WORKER+"/stt",{method:"POST",headers:{"Content-Type":"audio/wav"},body:blob});
+  if(!r.ok){var et="";try{et=(await r.json()).error.message}catch(x){}throw new Error("HTTP "+r.status+(et?", "+et:""))}
+  text=((await r.json()).text||"").trim()
+ }catch(e){
+  dbg("Voice debug: speech-to-text failed ("+e.message+")."+(SR?" Switching to browser recognition.":""));
+  if(SR){useSR=true;stopMeter();if(conv)listen()}else if(conv)endConv("cancel");
+  return}
+ if(!conv&&action!="stop")return;
+ if(!text){vstat("Did not catch that. Speak again.");if(conv)listen();return}
+ q.value=text;
+ if(action=="stop"){q.focus();return}
+ vstat("Thinking...");go(true)}
+function endConv(m){mode=m;conv=false;lis=null;vsAbort();vbar.classList.remove("on");document.getElementById("vstat").classList.remove("on");cancelAnimationFrame(raf);stopMeter();if(rec){try{rec.stop()}catch(e){}}}
 document.getElementById("vx").onclick=function(){endConv("cancel");q.value=""};
-document.getElementById("vst").onclick=function(){endConv("stop")};
-document.getElementById("vsd").onclick=function(){if(rec){mode="send";try{rec.stop()}catch(e){}}else{vsAbort()}};
+document.getElementById("vst").onclick=function(){if(lis&&lis.state=="speech")finish("stop");endConv("stop")};
+document.getElementById("vsd").onclick=function(){if(lis){if(lis.state!="speech"){vstat("Nothing heard yet. Speak, then tap send.");return}finish("send")}else if(rec){if(!heard.trim()){vstat("Nothing heard yet. Speak, then tap send.");return}mode="send";try{rec.stop()}catch(e){}}else{vsAbort()}};
 function listen(){
+ if(!conv||rec||lis)return;
+ if(!useSR&&stream&&actx){lis={state:"wait",ring:[],chunks:[],cnt:0};vstat("Listening... speak now");return}
+ if(!SR){endConv("cancel");return}
+ listenSR()}
+function listenSR(){
  if(!conv||rec)return;
- var fin="",fatal=false;
+ var fatal=false,started=false;heard="";speechOn=false;actUntil=0;
  rec=new SR();rec.lang=vlang;rec.interimResults=true;rec.continuous=false;mode="send";var me=rec;
- rec.onresult=function(e){var s="";for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;fin=s;q.value=s};
- rec.onerror=function(e){if(e.error=="not-allowed"||e.error=="service-not-allowed"){fatal=true;add("assistant","Please allow microphone access for this site.")}else if(e.error=="network"){fatal=true;add("assistant","Speech recognition needs internet. Try again.")}};
- rec.onend=function(){if(rec===me)rec=null;
+ vstat("Starting mic...");
+ var wd=setTimeout(function(){if(!started&&rec===me)vstat("Mic is not starting. Click the lock icon in the address bar, allow Microphone, and close other apps using the mic.")},4000);
+ rec.onaudiostart=function(){started=true;vstat("Listening... speak now")};
+ rec.onspeechstart=function(){speechOn=true};
+ rec.onspeechend=function(){speechOn=false};
+ rec.onresult=function(e){var s="";for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;heard=s;q.value=s;actUntil=Date.now()+700;vstat(s)};
+ rec.onerror=function(e){if(e.error=="not-allowed"||e.error=="service-not-allowed"){fatal=true;add("assistant","Please allow microphone access for this site.")}else if(e.error=="network"){fatal=true;add("assistant","Speech recognition needs internet. Try again.")}else if(e.error=="audio-capture"){fatal=true;add("assistant","No microphone found or it is busy.")}else if(e.error!="no-speech"&&e.error!="aborted")vstat("Mic error: "+e.error)};
+ rec.onend=function(){clearTimeout(wd);if(rec===me)rec=null;speechOn=false;
   if(fatal){endConv("cancel");return}
-  if(!conv){if(mode=="stop"&&fin.trim())q.value=fin;else q.value="";return}
-  if(!fin.trim()){setTimeout(listen,300);return}
-  go(true)};
+  if(!conv){if(mode=="stop"&&heard.trim())q.value=heard;else q.value="";return}
+  if(!heard.trim()){setTimeout(listen,300);return}
+  vstat("Thinking...");go(true)};
  try{rec.start()}catch(e){rec=null;setTimeout(listen,500)}
 }
 mic.onclick=function(){
- if(!SR){add("assistant","Voice input does not work in this browser. Please use Chrome.");return}
+ if(!SR&&!mrOK()){add("assistant","Voice input does not work in this browser. Please use Chrome.");return}
  if(conv)return;
  player.src=SILENT;player.play().catch(function(){});try{player.pause()}catch(e){}
  try{speechSynthesis.cancel()}catch(e){}
- conv=true;q.value="";vbar.classList.add("on");draw();startMeter();listen();
+ conv=true;q.value="";vbar.classList.add("on");document.getElementById("vstat").classList.add("on");draw();vstat("Starting mic...");
+ (async function(){
+  if(!useSR&&mrOK()){
+   var ok=await ensureMic();
+   if(!ok){if(micErr=="NotAllowedError"||micErr=="SecurityError"){add("assistant","Please allow microphone access for this site.");endConv("cancel");return}
+    if(SR){useSR=true;dbg("Voice debug: could not open the mic ("+micErr+"). Using browser recognition.")}else{add("assistant","Could not open the microphone ("+micErr+").");endConv("cancel");return}}}
+  if(conv)listen()})();
 };
 </script><script type="module">
 var FIREBASE_CONFIG={apiKey:"AIzaSyDOHtN8g7rZTKydN9PCotZeRg-B4GAkx48",authDomain:"veenix.firebaseapp.com",projectId:"veenix",appId:"1:517050367062:web:908750a7bb9c252f728ff7"};
@@ -181,4 +256,3 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDOHtN8g7rZTKydN9PCotZeRg-B4GAkx48",authDomain
 })();
 </script>
 </body></html>
-
