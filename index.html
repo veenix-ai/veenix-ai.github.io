@@ -361,7 +361,7 @@ sw.onclick=function(){on=!on;localStorage.setItem("veenix_speak",on?"1":"0");if(
 window.stopSpeak=function(){sk.className="";if(SS)try{SS.cancel()}catch(e){}};
 sk.onclick=stopSpeak;
 window.pickVoice=function(lang){var v=SS.getVoices()||[],lo=lang.toLowerCase().replace("_","-"),p=lo.split("-")[0],a=null,b=null;for(var i=0;i<v.length;i++){var vl=(v[i].lang||"").toLowerCase().replace("_","-");if(vl==lo){a=a||v[i]}else if(vl.split("-")[0]==p){b=b||v[i]}}return a||b||null};
-window.speakReply=function(t){if(!SS||!on||!window.SpeechSynthesisUtterance)return;t=String(t).replace(/```[\s\S]*?```/g," ").replace(/[*#`_>~|]/g,"").replace(/\s+/g," ").trim();if(!t)return;stopSpeak();var lang=window.micLang?micLang():"en-US",u=new SpeechSynthesisUtterance(t);u.lang=lang;var v=pickVoice(lang);if(v)u.voice=v;u.onstart=function(){sk.textContent=tr("sps");sk.className="on"};u.onend=u.onerror=function(){sk.className=""};SS.speak(u)};
+window.speakReply=function(t){if(!SS||!on||!window.SpeechSynthesisUtterance)return;t=String(t).replace(/```[\s\S]*?```/g," ").replace(/[*#`_>~|]/g,"").replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\u{E0020}-\u{E007F}\uFE0E\uFE0F\u200D\u20E3]/gu,"").replace(/\s+([,.!?;:])/g,"$1").replace(/\s+/g," ").trim();if(!t)return;stopSpeak();var lang=window.micLang?micLang():"en-US",u=new SpeechSynthesisUtterance(t);u.lang=lang;var v=pickVoice(lang);if(v)u.voice=v;u.onstart=function(){sk.textContent=tr("sps");sk.className="on"};u.onend=u.onerror=function(){sk.className=""};SS.speak(u)};
 var o=window.updMic;window.updMic=function(){if(o)o();rs()};rs()})();
 </script>
 </body></html>
