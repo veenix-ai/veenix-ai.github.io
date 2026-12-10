@@ -270,6 +270,20 @@ form.busy #stop{display:flex!important}
 .src{font-size:12.5px;color:#b6a3d4;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .src:hover{color:#ece0ff;text-decoration:underline}
 #drk.on{background:var(--ac,#9333ea);color:#fff;border-color:transparent}
+.vx{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9998;display:none;align-items:center;justify-content:center;padding:16px}
+.vx.on{display:flex}
+.vb{background:#191325;border:1px solid #3a2b52;border-radius:18px;width:100%;max-width:520px;max-height:86vh;overflow:auto;padding:16px;color:#eee}
+.vb h3{margin:0 0 10px;font-size:16px}
+.vb textarea{width:100%;min-height:240px;background:#120e1b;color:#eee;border:1px solid #3a2b52;border-radius:12px;padding:10px;font:inherit;font-size:14px;line-height:1.5;resize:vertical}
+.vrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.vrow button{background:#2a2040;color:#eee;border:1px solid #43325f;border-radius:11px;padding:9px 14px;font:inherit;font-size:13px;cursor:pointer}
+.vrow button.p{background:#9333ea;border-color:#9333ea;color:#fff}
+.vitem{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid #33264a;border-radius:12px;padding:9px 11px;margin-bottom:8px;font-size:13px}
+.vitem b{font-weight:600}
+.vitem small{color:#a08fbd;display:block;font-size:11.5px;margin-top:2px}
+.vitem button{background:#2a2040;border:1px solid #43325f;color:#eee;border-radius:9px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+#vmCam{width:100%;border-radius:12px;background:#000;max-height:52vh}
+.drbtn{font-size:12px}
 </style></head><body>
 <div id="spl"><div class="spi"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAQM0lEQVR42u2dTWxc1RmG33PPnT/PGMeEuAOCWEihK9SyC1I2IIigEpsKKUipuumyYsmqUrNIJVZsqFA3lSp10UhEYsei4PDTRSSySyW6aGGROECmSRPjeOz5vfd0MXOuz1zfmbl/M547931QBLIdmxl/73fe853vfFdUq08oEJJTLL4FhAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIg80QM/6EASC6D34WLjtNZKhFQACRU8HecDmrFGl5/9g10nA4sYVEAJCcCEAL9fgdn6+fw9lvvoN/vcAUg+ePi5gWcv/QCbLsEV7kUAMkXj794GgDw+rNv4KCztxQ2iAIgkwNEWGj32zi1Wsf5Sy94KwEtEMkN2v/7VwIKgOSGt996x/vv85dewKnVOtr9duZLohQAGYuAgKOcEfujOVs/h36/AyEoALKsAhACrU5zxP4ErQgUAFlqgja95y+9gEqplvlyKAVAJmLbpbGb3ldOv5b5cigFQI74fktYqBaraPfbWK+sH/H/fiqFCixhZXJDTAEQL+gtYcGFi2Z7F/f3GkfKn+P2Aff3Gmi2d70eIf0nE6+9Wn1CMQTyhxmg7X7b6++pldfw0jOv4uLmBTz+4ump2R8Ati7fxAcfvocbjeu4v9fwPr5SWvV+jlIKCooCIMef7V24aHWa3sdOrda9RrcwAR9GDADw2fYn3s+x7RJKsrRwIsi0AGa1zC5qtkrj/XCUAylk5CyfVBA3Gtex09pBQRYWaq+QUQEIKF8WS7vysYjZaqJooUK9H28892YqmT6uGH79/i/R7DZhwVqI9zdzAtCXM9Yr6xM3aEnQ2SorIlBQXlafhq7p69LmrIWwdfkmHn61jSu3r+JG4zpavdZCnR1kcAUYZH8pJP78i39gDQ52Icd+9RqcyD/hT1+/i4+/+Qi18trCH/RYwkKzvYs3nnsTv33+d+H+jrMPoQbvixQW+j8rpiqGcZti2y4tnAWys2d/Btmu2d7F377+A371/O8nfvUkcRx5M4ZBcXHzAr68cw2OciBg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" alt="Veenix"></div><div class="spt">Veenix AI</div><div class="sps">Your own AI chatbot</div></div>
 <header><button id="menu" type="button" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><span id="hT1">Veenix AI<img id="hlogo" src="data:image/png;base64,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" alt="Veenix logo"></span><small>Your own AI chatbot</small></div></header>
@@ -277,7 +291,10 @@ form.busy #stop{display:flex!important}
 <div id="gb"><span id="gbt"></span><button id="gbx" type="button"></button></div><div id="chat"></div><div id="sp"></div><div id="au"><div id="ac" role="dialog" aria-modal="true" aria-label="Log in or sign up"><button id="aX" type="button" aria-label="Close">&times;</button><div class="alogo"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/></svg></div>
 <div id="a1"><h2 id="aT1">Log in or sign up</h2><p class="am" id="aS">Save your chats and use them on any device.</p><button id="aG" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="aGt">Continue with Google</span></button><div class="aor"><i></i><span id="aOr">OR</span><i></i></div><label class="afl" for="aE" id="aEl">Email address</label><input id="aE" type="email" inputmode="email" autocomplete="email" placeholder="Email address"><button id="aC" type="button" class="" style="width:100%;margin-top:14px;padding:13px;border-radius:999px;border:0;background:linear-gradient(90deg,#6d28d9,#db2777);color:#fff;font:700 15px system-ui">Continue</button></div>
 <div id="a2" style="display:none"><button id="aBk" type="button">&larr; Back</button><h2 id="aT2">Enter your password</h2><p class="am" id="aEm"></p><label class="afl" for="aP" id="aPl">Password</label><input id="aP" type="password" autocomplete="current-password" placeholder="Password"><div class="arow"><button id="aRs" class="alk" type="button">Forgot password?</button><button id="aNw" class="alk" type="button">New here? Create account</button></div><button id="aGo" type="button">Continue</button></div>
-<div id="aErr" role="status"></div></div></div><div id="hv"><div id="hp"><div class="hd1"><b id="hApp">Veenix AI</b><button id="srch" type="button" aria-label="Search chats"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button id="hX" type="button">✕</button></div><div id="hPin" class="hsec">Pinned</div><div id="hlp"></div><div id="hRec" class="hsec">Recents</div><div id="hlr"></div><button id="hAll" type="button">See all...</button><div id="hBot"><button id="clear" type="button" class="hb" title="New chat" aria-label="New chat"><span class="ci"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><span id="clearL">New chat</span></button><button id="gear" type="button" class="hb" title="Settings" aria-label="Settings">⚙</button><span id="who"></span><button id="login" type="button" class="gb" title="Sign in with Google" aria-label="Sign in with Google" style="display:none"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="loginL">Sign in</span></button><button id="logout" type="button" class="hb" style="display:none">Sign out</button><button id="ytkey" type="button" class="hb" style="display:none">YT Key</button></div></div></div><div id="ov"><div id="pn"><h3 id="sT">Settings</h3><label id="sL">Language</label><input id="ls" type="search" placeholder="Search language..." autocomplete="off"><select id="lang" size="1"></select><label id="sM">Mode</label><div id="md"></div><label id="sC">Accent color</label><div id="th"></div><div class="mem"><div class="mh"><b id="styT">Study mode</b><select id="stSel" class="stsel"><option value="auto">Auto</option><option value="on">On</option><option value="off">Off</option></select></div><div class="mp" id="styP"></div></div><div class="mem"><div class="mh"><b id="spT">Spoken replies</b><button id="spSw" type="button" role="switch" aria-checked="true" class="on"></button></div><div class="mp" id="spP"></div><label id="spVl"></label><div id="spV"></div><div class="mp" id="spN"></div></div><div class="mem"><div class="mh"><b id="ciT">Custom instructions</b></div><div class="mp" id="ciP"></div><label id="ciNl" for="ciN">Your name</label><input id="ciN" type="text" maxlength="40" autocomplete="off"><label id="ciSl" for="ciS">Reply style</label><select id="ciS"></select></div>
+<div id="aErr" role="status"></div></div></div><div id="hv"><div id="hp"><div class="hd1"><b id="hApp">Veenix AI</b><button id="srch" type="button" aria-label="Search chats"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button id="hX" type="button">✕</button></div><div id="hPin" class="hsec">Pinned</div><div id="hlp"></div><div id="hRec" class="hsec">Recents</div><div id="hlr"></div><button id="hAll" type="button">See all...</button><div id="hBot"><button id="clear" type="button" class="hb" title="New chat" aria-label="New chat"><span class="ci"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><span id="clearL">New chat</span></button><button id="gear" type="button" class="hb" title="Settings" aria-label="Settings">⚙</button><span id="who"></span><button id="login" type="button" class="gb" title="Sign in with Google" aria-label="Sign in with Google" style="display:none"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="loginL">Sign in</span></button><button id="logout" type="button" class="hb" style="display:none">Sign out</button><button id="ytkey" type="button" class="hb" style="display:none">YT Key</button></div></div></div><div id="ov"><div id="pn"><h3 id="sT">Settings</h3><label id="sL">Language</label><input id="ls" type="search" placeholder="Search language..." autocomplete="off"><select id="lang" size="1"></select><label id="sM">Mode</label><div id="md"></div><label id="sC">Accent color</label><div id="th"></div><div class="mem"><div class="mh"><b id="styT">Study mode</b><select id="stSel" class="stsel"><option value="auto">Auto</option><option value="on">On</option><option value="off">Off</option></select></div><div class="mp" id="styP"></div></div><div class="mem"><div class="mh"><b>Model</b><select id="mtSel" class="stsel"><option value="auto">Auto</option><option value="fast">Fast</option><option value="smart">Smart</option></select></div><div class="mp">Auto picks per message. Fast gives quick short answers. Smart uses the strongest model.</div></div>
+<div class="mem"><div class="mh"><b>Auto tasks</b><button id="atOpen" type="button" class="stsel" style="cursor:pointer">Manage</button></div><div class="mp">A task Veenix runs on its own and puts the answer in a new chat. Runs while Veenix is open, and catches up next time it opens.</div></div>
+<div class="mem"><div class="mh"><b>File library</b><button id="libOpen" type="button" class="stsel" style="cursor:pointer">Open</button></div><div class="mp" id="libSz">Files you upload are kept here and can be reopened.</div></div>
+<div class="mem"><div class="mh"><b id="spT">Spoken replies</b><button id="spSw" type="button" role="switch" aria-checked="true" class="on"></button></div><div class="mp" id="spP"></div><label id="spVl"></label><div id="spV"></div><div class="mp" id="spN"></div></div><div class="mem"><div class="mh"><b id="ciT">Custom instructions</b></div><div class="mp" id="ciP"></div><label id="ciNl" for="ciN">Your name</label><input id="ciN" type="text" maxlength="40" autocomplete="off"><label id="ciSl" for="ciS">Reply style</label><select id="ciS"></select></div>
 <div class="mem"><div class="mh"><b id="prompT">Saved prompts</b></div><div class="mp" id="prompP"></div><div id="promptL"></div><div class="ma"><input id="promptI" maxlength="200" autocomplete="off"><button id="promptAdd" type="button">Add</button></div></div>
 <button id="expM" class="xb" type="button">Export as Markdown</button><button id="shrB" class="xb" type="button">Share chat as image</button><div id="tst" role="status"></div><div id="ib" role="dialog"><div id="ia"><b id="iT">Install Veenix on your phone</b><span id="iP"></span><div class="r"><button id="iB" type="button">Install</button><button id="iN" type="button">Not now</button></div></div><div id="ii" style="display:none"><b id="iT2"></b><span id="iP2"></span><div class="r"><button id="iG" type="button">Got it</button></div></div></div><button id="inst" style="display:none" class="xb" type="button">Install app</button><div id="instH" class="mp" style="display:none;margin-top:14px"></div><button id="xpB" class="xb" type="button">Export chat</button><button id="hB" type="button">Chat history</button><button id="hClr" class="xb" type="button" style="color:#f87171">Clear all</button><button class="done" id="sD" type="button">Done</button></div></div>
 <noscript>Veenix AI is a free AI chatbot. Please enable JavaScript to chat.</noscript>
@@ -333,6 +350,7 @@ function finishMsg(node,out,text,fin){
  try{if(window.__vq)speakReply(out)}catch(e){}window.__vq=false;
  try{refreshAct()}catch(e){}try{addThumbs(node)}catch(e){}
  try{srcBlock(node)}catch(e){}
+try{draftBtn(node,out)}catch(e){}
 try{memLearn(text,node)}catch(e){}
  if(fin=="length"){try{contBtn(node)}catch(e){}}else{try{followUps(node)}catch(e){}}}
 function srcBlock(node,list){
@@ -498,6 +516,7 @@ async function handleFiles(fs){for(var i=0;i<fs.length;i++){var f=fs[i],nm=f.nam
    else if(ex=="pptx"){var t5=await pptxText(f);if(!t5.trim())throw new Error("No text found in this file");curDoc={name:nm,text:t5};renderTray();add("assistant","Read "+nm+" ("+t5.length.toLocaleString()+" characters). Ask me anything about it.")}
    else if(ex=="txt"||ex=="md"||ex=="csv"||/^text\//.test(f.type)){var t3=await readTxt(f);curDoc={name:nm,text:t3};renderTray();add("assistant","Read "+nm+" ("+t3.length.toLocaleString()+" characters). Ask me anything about it.")}
    else add("assistant","I can read images, PDF, .txt, .csv, .docx, .xlsx and .pptx files. "+nm+" is not one of those.")
+   try{if(curDoc&&curDoc.text)libSave(nm,f.size,curDoc.text)}catch(e){}
   }catch(x){add("assistant","Could not read "+nm+". "+(x&&x.message?x.message:""))}}}
 function buildCanvas(){if(document.getElementById("cvo"))return;
  var o=document.createElement("div");o.id="cvo";o.innerHTML='<div class="cvh"><b>'+tr("cvT")+'</b><button type="button" class="cvx" aria-label="Close">&#10005;</button></div><textarea spellcheck="false"></textarea><div class="cvf"><button type="button" class="cvc">'+tr("cvC")+'</button><button type="button" class="cvs">'+tr("cvS")+'</button></div>';
@@ -726,7 +745,7 @@ async function ask(text,node,imgs,ctx){
  if(WORKER.indexOf("PASTE_")==0){fail(node,"Setup not finished: the Worker link is missing in the page code.");return}
  if(!ctx)SRC=[];
  hist.push({role:"user",content:text,ts:Date.now()});
- var lt=langTail();if(lt&&imgs&&imgs.length)lt=null;var mb=memBlock(),sb=studyBlock(text),gb=gameBlock(),db=docBlock(),cb=ciBlock();var room=12-3-(mb?1:0)-(sb?1:0)-(gb?1:0)-(lt?1:0)-(vOwn(text)?1:0)-(MODE_CHIPS?1:0);var msgs=[{role:"system",content:langTop()+SYSTEM}];if(ctx)msgs.push({role:"system",content:"Search results gathered for this question. Use them and cite them by number like [1] right after the sentence that uses them.\n"+String(ctx).slice(0,6000)});if(mb)msgs.push(mb);if(sb)msgs.push(sb);if(gb)msgs.push(gb);if(cb)msgs.push(cb);if(db)msgs.push(db);msgs=msgs.concat(hist.slice(-room));var lastErr="";if(lt)msgs.push(lt);var mh=modeHint();if(mh)msgs.push({role:"system",content:mh});if(vOwn(text))msgs.push({role:"system",content:VOWN_NOTE});var l0=curLang(),sm=(l0!="auto"&&l0!="en")?Math.max(best,1):best;if(THINK)sm=Math.max(sm,1);
+ var lt=langTail();if(lt&&imgs&&imgs.length)lt=null;var mb=memBlock(),sb=studyBlock(text),gb=gameBlock(),db=docBlock(),cb=ciBlock();var room=12-3-(mb?1:0)-(sb?1:0)-(gb?1:0)-(lt?1:0)-(vOwn(text)?1:0)-(MODE_CHIPS?1:0);var msgs=[{role:"system",content:langTop()+SYSTEM}];if(ctx)msgs.push({role:"system",content:"Search results gathered for this question. Use them and cite them by number like [1] right after the sentence that uses them.\n"+String(ctx).slice(0,6000)});if(mb)msgs.push(mb);if(sb)msgs.push(sb);if(gb)msgs.push(gb);if(cb)msgs.push(cb);if(db)msgs.push(db);msgs=msgs.concat(hist.slice(-room));var lastErr="";if(lt)msgs.push(lt);var mh=modeHint();if(mh)msgs.push({role:"system",content:mh});if(vOwn(text))msgs.push({role:"system",content:VOWN_NOTE});var l0=curLang(),sm=(l0!="auto"&&l0!="en")?Math.max(best,1):best;if(THINK)sm=Math.max(sm,1);try{if(MTIER=="fast")sm=MODELS.length-1;else if(MTIER=="smart")sm=0}catch(e){}
  for(var mi=sm;mi<MODELS.length&&!(imgs&&imgs.length&&mi>sm);mi++){
   var model=MODELS[mi];
   for(var i=0;i<2;i++){
@@ -790,7 +809,7 @@ var pendImgs=[],curDoc=null;
 var tray=document.getElementById("tray");
 function renderTray(){tray.innerHTML="";
  pendImgs.forEach(function(x,i){var c=document.createElement("div");c.className="chip";var im=document.createElement("img");im.src=x.url;var sp=document.createElement("span");sp.textContent=x.name;var b=document.createElement("button");b.type="button";b.textContent="\u00D7";b.title="Remove";b.onclick=function(){pendImgs.splice(i,1);renderTray()};c.appendChild(im);c.appendChild(sp);c.appendChild(b);tray.appendChild(c)});try{docChip()}catch(e){}}
-document.getElementById("plus").onclick=function(){document.getElementById("fPhoto").click()};
+document.getElementById("plus").onclick=function(){try{if(typeof attachMenu=="function")return attachMenu()}catch(e){}document.getElementById("fPhoto").click()};
 function shrink(file){return new Promise(function(res,rej){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){
  var out="",tries=[[2048,.9],[2048,.8],[1600,.8],[1280,.75]];
  for(var t=0;t<tries.length;t++){var r=Math.min(1,tries[t][0]/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*r));c.height=Math.max(1,Math.round(img.height*r));var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",tries[t][1]);if(out.length<3000000)break}
@@ -1273,5 +1292,146 @@ function addDeepChip(){var w=document.getElementById("mchips");if(!w||document.g
 try{addDeepChip()}catch(e){}
 document.addEventListener("DOMContentLoaded",function(){try{addDeepChip()}catch(e){}});
 window.addEventListener("load",function(){try{addDeepChip()}catch(e){}});
+</script>
+<script>
+/* ================= v75: model picker, file library, draft box, camera/screen, auto tasks ================= */
+var MTIER="auto";try{MTIER=localStorage.getItem("veenix_mtier")||"auto"}catch(e){}
+var LIB=[];try{LIB=JSON.parse(localStorage.getItem("veenix_lib")||"[]");if(!Array.isArray(LIB))LIB=[]}catch(e){LIB=[]}
+var TASKS=[];try{TASKS=JSON.parse(localStorage.getItem("veenix_tasks")||"[]");if(!Array.isArray(TASKS))TASKS=[]}catch(e){TASKS=[]}
+function vx(id){var d=document.getElementById(id);if(d)return d;d=document.createElement("div");d.id=id;d.className="vx";document.body.appendChild(d);
+ d.addEventListener("click",function(e){if(e.target==d)d.className="vx"});return d}
+function kb(n){n=n||0;return n<1024?n+" B":(n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB")}
+function setTier(v){MTIER=v;try{localStorage.setItem("veenix_mtier",v)}catch(e){}try{toast("Model: "+(v=="fast"?"Fast":v=="smart"?"Smart":"Auto"))}catch(e){}}
+function libSave(name,size,text){
+ if(!name||!text)return;
+ LIB=LIB.filter(function(x){return x.n!=name});
+ LIB.unshift({n:name,s:size||text.length,t:String(text).slice(0,120000),ts:Date.now()});
+ var total=0;LIB=LIB.filter(function(x){total+=x.s||0;return total<1600000}).slice(0,15);
+ try{localStorage.setItem("veenix_lib",JSON.stringify(LIB))}catch(e){}
+ try{libInfo()}catch(e){}
+}
+function libInfo(){var el=document.getElementById("libSz");if(!el)return;
+ if(!LIB.length){el.textContent="Files you upload are kept here and can be reopened.";return}
+ var t=0;LIB.forEach(function(x){t+=x.s||0});
+ el.textContent=LIB.length+" file"+(LIB.length>1?"s":"")+" kept, "+kb(t)+" total."}
+function libRender(){var b=vx("libBox");var t=0;LIB.forEach(function(x){t+=x.s||0});
+ var rows=LIB.map(function(x,i){return '<div class="vitem"><div><b>'+esc(x.n)+'</b><small>'+kb(x.s)+' · '+new Date(x.ts).toLocaleString()+'</small></div><div><button data-open="'+i+'">Open</button> <button data-del="'+i+'">Delete</button></div></div>'}).join("");
+ b.innerHTML='<div class="vb"><h3>File library</h3>'+(LIB.length?rows:'<div style="color:#a08fbd;font-size:13px">Nothing saved yet. Upload a PDF, Word, Excel, PowerPoint or text file and it is kept here.</div>')
+  +'<div style="margin-top:10px;color:#a08fbd;font-size:12px">'+LIB.length+' file'+(LIB.length==1?'':'s')+' · '+kb(t)+' used (browser storage, about 1.5 MB limit)</div>'
+  +'<div class="vrow"><button class="p" id="libUp">Upload a file</button><button id="libClose">Close</button></div></div>';
+ b.className="vx on";
+ b.querySelectorAll("[data-open]").forEach(function(btn){btn.onclick=function(){
+  var x=LIB[+btn.getAttribute("data-open")];curDoc={name:x.n,text:x.t};renderTray();b.className="vx";toast("Loaded "+x.n)}});
+ b.querySelectorAll("[data-del]").forEach(function(btn){btn.onclick=function(){
+  LIB.splice(+btn.getAttribute("data-del"),1);try{localStorage.setItem("veenix_lib",JSON.stringify(LIB))}catch(e){}libRender();libInfo()}});
+ b.querySelector("#libUp").onclick=function(){document.getElementById("fPhoto").click();b.className="vx"};
+ b.querySelector("#libClose").onclick=function(){b.className="vx"};
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function draftBtn(node,out){
+ var ab=node.querySelector(".ab");if(!ab||ab.querySelector(".drbtn"))return;
+ if(!out||out.length<220)return;
+ var b=document.createElement("button");b.type="button";b.className="thb drbtn";b.title="Open in draft box";
+ b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+ b.onclick=function(){draftOpen(out)};ab.appendChild(b);
+}
+function draftOpen(txt){
+ var b=vx("drBox");
+ b.innerHTML='<div class="vb"><h3>Draft</h3><textarea id="drTa" spellcheck="false"></textarea><div class="vrow"><button class="p" id="drCopy">Copy</button><button id="drClose">Close</button></div></div>';
+ b.className="vx on";
+ var ta=b.querySelector("#drTa");ta.value=txt;
+ b.querySelector("#drCopy").onclick=function(){ta.select();try{navigator.clipboard.writeText(ta.value);toast("Copied")}catch(e){try{document.execCommand("copy")}catch(x){}}};
+ b.querySelector("#drClose").onclick=function(){b.className="vx"};
+ setTimeout(function(){ta.focus()},60);
+}
+function attachMenu(){
+ var old=document.getElementById("amenu");if(old)old.remove();
+ var p=document.getElementById("plus"),r=p.getBoundingClientRect();
+ var d=document.createElement("div");d.id="amenu";
+ d.style.cssText="position:fixed;z-index:9997;background:#191325;border:1px solid #3a2b52;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:2px;min-width:170px;left:"+Math.max(8,r.left)+"px;top:"+Math.max(8,r.top-140)+"px;box-shadow:0 10px 30px rgba(0,0,0,.5)";
+ [["Photo or file",function(){d.remove();document.getElementById("fPhoto").click()}],
+  ["Camera",function(){d.remove();openCam()}],
+  ["Share screen",function(){d.remove();openScreen()}]].forEach(function(it){
+   var b=document.createElement("button");b.type="button";b.textContent=it[0];
+   b.style.cssText="background:transparent;border:0;color:#eee;text-align:left;padding:11px 12px;font:inherit;font-size:14px;border-radius:10px;cursor:pointer";
+   b.onmouseenter=function(){b.style.background="#2a2040"};b.onmouseleave=function(){b.style.background="transparent"};
+   b.onclick=it[1];d.appendChild(b)});
+ document.body.appendChild(d);
+ setTimeout(function(){document.addEventListener("click",function h(e){if(!d.contains(e.target)&&e.target.id!="plus"){d.remove();document.removeEventListener("click",h)}})},10);
+}
+var camStream=null,camMode="cam";
+function camStop(){try{if(camStream)camStream.getTracks().forEach(function(t){t.stop()})}catch(e){}camStream=null}
+function camOpen(mode){
+ camMode=mode;var b=vx("camBox");
+ b.innerHTML='<div class="vb"><h3>'+(mode=="cam"?"Camera":"Share screen")+'</h3><video id="vmCam" autoplay playsinline muted></video><div class="vrow"><button class="p" id="camShot">Take picture</button><button id="camClose">Cancel</button></div></div>';
+ b.className="vx on";
+ b.querySelector("#camClose").onclick=function(){camStop();b.className="vx"};
+ b.querySelector("#camShot").onclick=function(){
+  var v=b.querySelector("#vmCam"),c=document.createElement("canvas");
+  var w=v.videoWidth||1280,h2=v.videoHeight||720;c.width=w;c.height=h2;
+  try{c.getContext("2d").drawImage(v,0,0,w,h2)}catch(e){toast("Could not capture");return}
+  var url=c.toDataURL("image/jpeg",0.85);
+  if(pendImgs.length>=3){toast("Up to 3 photos at a time");return}
+  pendImgs.push({url:url,name:mode=="cam"?"Camera photo":"Screen capture"});renderTray();
+  camStop();b.className="vx";toast("Attached")};
+ var v=b.querySelector("#vmCam");
+ var req=(mode=="cam")?{video:{facingMode:"environment",width:{ideal:1280}},audio:false}:{video:true,audio:false};
+ if(!navigator.mediaDevices||(!navigator.mediaDevices.getUserMedia)){toast("This browser cannot open the "+(mode=="cam"?"camera":"screen"));camStop();b.className="vx";return}
+ var fn=(mode=="cam")?navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices):(navigator.mediaDevices.getDisplayMedia?navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices):null);
+ if(!fn){toast("Screen sharing is not available in this browser");b.className="vx";return}
+ fn(req).then(function(s){camStream=s;v.srcObject=s;v.play().catch(function(){})})
+  .catch(function(e){toast(mode=="cam"?"Camera was not allowed":"Screen sharing was cancelled");b.className="vx"});
+}
+function openCam(){camOpen("cam")}
+function openScreen(){camOpen("screen")}
+function taskNext(t){
+ var now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),t.h||8,t.m||0,0,0);
+ if(t.f=="weekly"){var diff=((t.d||1)-d.getDay()+7)%7;d.setDate(d.getDate()+diff)}
+ if(d.getTime()<=now.getTime())d.setDate(d.getDate()+(t.f=="weekly"?7:1));
+ return d.getTime()}
+function taskDue(t){if(!t.on)return false;if(!t.last)return true;return Date.now()>=taskNext({h:t.h,m:t.m,f:t.f,d:t.d})-(t.last>0?(t.f=="weekly"?604800000:86400000):0)}
+function taskSave(){try{localStorage.setItem("veenix_tasks",JSON.stringify(TASKS))}catch(e){}}
+function taskRun(t){
+ if(typeof go!="function")return;
+ try{newChat()}catch(e){}
+ var q=document.getElementById("q");q.value=t.p;q.dispatchEvent(new Event("input",{bubbles:true}));
+ t.last=Date.now();taskSave();
+ try{go()}catch(e){}
+ try{toast("Auto task: "+t.p.slice(0,40))}catch(e){}
+}
+function taskTick(){
+ if(!TASKS.length)return;
+ if(typeof send=="undefined"||!send||send.disabled)return;
+ for(var i=0;i<TASKS.length;i++){var t=TASKS[i];if(taskDue(t)){taskRun(t);break}}
+}
+function taskRender(){
+ var b=vx("atBox");
+ var rows=TASKS.map(function(t,i){return '<div class="vitem"><div><b>'+esc(t.p.slice(0,70))+'</b><small>'+(t.f=="weekly"?"Every week":"Every day")+' at '+String(t.h).padStart(2,"0")+":"+String(t.m||0).padStart(2,"0")+' · '+(t.on?"on":"off")+(t.last?" · last "+new Date(t.last).toLocaleString():"")+'</small></div><div><button data-tg="'+i+'">'+(t.on?"Pause":"Start")+'</button> <button data-rm="'+i+'">Delete</button></div></div>'}).join("");
+ b.innerHTML='<div class="vb"><h3>Auto tasks</h3>'+(TASKS.length?rows:'<div style="color:#a08fbd;font-size:13px">No tasks yet. Example: "Give me a short morning briefing on AI news".</div>')
+ +'<div class="vrow"><input id="atP" placeholder="What should Veenix do?" style="flex:1;min-width:180px;background:#120e1b;color:#eee;border:1px solid #3a2b52;border-radius:11px;padding:9px 11px;font:inherit;font-size:13px">'
+ +'<select id="atF" style="background:#120e1b;color:#eee;border:1px solid #3a2b52;border-radius:11px;padding:9px;font:inherit;font-size:13px"><option value="daily">Daily</option><option value="weekly">Weekly</option></select>'
+ +'<input id="atH" type="number" min="0" max="23" value="8" style="width:64px;background:#120e1b;color:#eee;border:1px solid #3a2b52;border-radius:11px;padding:9px;font:inherit;font-size:13px">'
+ +'<button class="p" id="atAdd">Add</button><button id="atClose">Close</button></div>'
+ +'<div style="margin-top:9px;color:#a08fbd;font-size:12px">Runs while Veenix is open. If it was missed, it runs the next time Veenix opens.</div></div>';
+ b.className="vx on";
+ b.querySelectorAll("[data-tg]").forEach(function(btn){btn.onclick=function(){var t=TASKS[+btn.getAttribute("data-tg")];t.on=!t.on;taskSave();taskRender()}});
+ b.querySelectorAll("[data-rm]").forEach(function(btn){btn.onclick=function(){TASKS.splice(+btn.getAttribute("data-rm"),1);taskSave();taskRender()}});
+ b.querySelector("#atAdd").onclick=function(){
+  var p=b.querySelector("#atP").value.trim();if(!p)return;
+  var h=parseInt(b.querySelector("#atH").value,10);if(isNaN(h)||h<0||h>23)h=8;
+  TASKS.push({p:p,f:b.querySelector("#atF").value,h:h,m:0,on:1,last:0});taskSave();taskRender()};
+ b.querySelector("#atClose").onclick=function(){b.className="vx"};
+}
+function wire75(){
+ var s=document.getElementById("mtSel");
+ if(s){s.value=MTIER;s.onchange=function(){setTier(s.value)}}
+ var ao=document.getElementById("atOpen");if(ao)ao.onclick=function(){taskRender()};
+ var lo=document.getElementById("libOpen");if(lo)lo.onclick=function(){libRender()};
+ try{libInfo()}catch(e){}
+ setInterval(taskTick,60000);
+ setTimeout(function(){try{taskTick()}catch(e){}},4000);
+}
+document.addEventListener("DOMContentLoaded",wire75);
+window.addEventListener("load",wire75);
 </script>
 </body></html>
