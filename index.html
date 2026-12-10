@@ -324,7 +324,8 @@ function setBusy(on){var f=document.getElementById("f");if(!f)return;if(on)f.cla
 
 function finishMsg(node,out,text,fin){
  try{gameJudge(out)}catch(e){}
- var __it=imgTags(out);out=stripImg(out)||__it[0];
+ var __raw=out;var __it=imgTags(out);if(__it.length&&!wantsPic(text))__it=[];
+ out=stripImg(out);if(!out&&__it.length)out=__it[0];if(!out)out=stripImg(__raw);
  node.textContent=cleanMd(out);
  try{fmtCode(node)}catch(e){}try{fmtRich(node)}catch(e){}try{gameButtons(node,out)}catch(e){}
  var __h={role:"assistant",content:out,ts:Date.now()};try{if(SRC&&SRC.length)__h.src=SRC.slice(0,10)}catch(e){}hist.push(__h);save();
@@ -801,6 +802,12 @@ async function __oldPhoto(e){var fs=[].slice.call(e.target.files||[]);e.target.v
 ui();try{var cb0=document.getElementById("clear"),hd0=document.querySelector("#hp .hd1");if(cb0&&hd0&&hd0.parentNode)hd0.parentNode.insertBefore(cb0,hd0.nextSibling)}catch(e){}mkChips();try{initV64()}catch(e){}showSug();
 
 function stripImg(t){return String(t).replace(/\[\[\s*(img\s*:[^\]]*|right|wrong)\s*\]\]/gi,"").replace(/\s*\[\[[^\]]*$/,"").replace(/\s+$/,"")}
+function wantsPic(t){
+ var s=String(t||"").toLowerCase();
+ if(!s)return false;
+ if(/\b(calculate|solve|equation|how many|how much|percent|percentage|average|multiply|divide|probability|code|function|bug|error|script|python|javascript|sql|algorithm)\b|\d\s*[+\-*\/=]\s*\d/.test(s))return false;
+ if(/\b(picture|photo|image|pic|screenshot|diagram|drawing|painting|wallpaper|look like|looks like|show me)\b|\u0D1A\u0D3F\u0D24\u0D4D\u0D30\u0D02|\u0D2B\u0D4B\u0D1F\u0D4D\u0D1F\u0D4B|\u0924\u0938\u094D\u0935\u0940\u0930|\u091A\u093F\u0924\u094D\u0930|\u0635\u0648\u0631\u0629/.test(s))return true;
+ return false}
 function imgTags(t){var r=[],m,re=/\[\[\s*img\s*:\s*([^\]]{2,80}?)\s*\]\]/gi;while((m=re.exec(String(t)))&&r.length<3)if(r.indexOf(m[1])<0)r.push(m[1]);return r}
 async function findImg(q,n){var u="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url|mime&iiurlwidth=800&format=json&origin=*&gsrsearch="+encodeURIComponent(q);var r=await fetch(u);if(!r.ok)throw 0;var j=await r.json(),p=j.query&&j.query.pages?Object.keys(j.query.pages).map(function(k){return j.query.pages[k]}):[];p.sort(function(a,b){return a.index-b.index});var o=[];p.forEach(function(x){var ii=x.imageinfo&&x.imageinfo[0];if(!ii||!ii.thumburl||o.length>=n)return;if(!/^image\/(jpeg|png|webp|svg\+xml)$/.test(ii.mime||""))return;o.push({u:ii.thumburl,p:ii.descriptionurl||"",t:String(x.title||"").replace(/^File:/,"").replace(/\.[a-z]+$/i,"")})});return o}
 function lightbox(it){var b=document.getElementById("lb");if(!b){b=document.createElement("div");b.id="lb";b.onclick=function(e){if(e.target.tagName!="A")b.className=""};document.body.appendChild(b)}b.innerHTML="";var im=document.createElement("img");im.src=it.u;im.alt=it.t;b.appendChild(im);if(it.p&&/^https:\/\/commons\.wikimedia\.org\//.test(it.p)){var a=document.createElement("a");a.href=it.p;a.target="_blank";a.rel="noopener";a.textContent=it.t||"Wikimedia Commons";b.appendChild(a)}var x=document.createElement("button");x.type="button";x.textContent=tr("hx");b.appendChild(x);b.className="on"}
