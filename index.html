@@ -936,6 +936,7 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDOHtN8g7rZTKydN9PCotZeRg-B4GAkx48",authDomain
     loadAll:async function(u){var d=await fs.getDoc(fs.doc(fs.getFirestore(app),"users",u,"chat","history"));return d.exists()?d.data().chats:null},
     loadMem:async function(u){var d=await fs.getDoc(fs.doc(fs.getFirestore(app),"users",u,"chat","memory"));return d.exists()?d.data().facts:null},
     storeMem:function(u,f){return fs.setDoc(fs.doc(fs.getFirestore(app),"users",u,"chat","memory"),{facts:f,updated:Date.now()})},
+    watchMem:function(u,cb){return fs.onSnapshot(fs.doc(fs.getFirestore(app),"users",u,"chat","memory"),function(s){try{if(s.exists())cb(s.data().facts||[])}catch(e){}},function(e){try{window.__memWatchErr=(e&&(e.code||e.message))||"watch failed"}catch(x){}})},
     storeAll:function(u,c){return fs.setDoc(fs.doc(fs.getFirestore(app),"users",u,"chat","history"),{chats:c,updated:Date.now()})}}}
  }catch(e){return}
  var A=function(i){return document.getElementById(i)},aMail="",aBusy=false;
@@ -955,19 +956,23 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDOHtN8g7rZTKydN9PCotZeRg-B4GAkx48",authDomain
  A("aP").addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();aRun("in")}});
  A("aRs").onclick=async function(){if(aBusy)return;aBusy=true;try{await fb.reset(aMail);aErr("Password reset email sent to "+aMail+". Check your inbox and spam folder.",true)}catch(e){aErr(aMsg(e))}aBusy=false};
  $("logout").onclick=function(){fb.out()};
- window.onMem=function(f){if(!user||!fb.storeMem)return;clearTimeout(window.__mt);window.__mt=setTimeout(function(){Promise.resolve(fb.storeMem(user.uid,f.slice(-30))).catch(function(e){if(!window.__memWarn){window.__memWarn=1;toast("Memory sync failed ("+(e.code||e.message)+"). Saved in this browser.")}})},800)};
+ window.__memPush=function(u,f){return Promise.resolve(fb.storeMem(u,(f||[]).slice(-30))).then(function(){window.__memDirty=0;return true}).catch(function(e){window.__memDirty=1;if(!window.__memWarn){window.__memWarn=1;toast("Memory sync failed ("+(e.code||e.message)+"). Saved in this browser.")}throw e})};
+ window.onMem=function(f){if(!user||!fb.storeMem){window.__memDirty=1;return}clearTimeout(window.__mt);window.__mt=setTimeout(function(){window.__memPush(user.uid,f).catch(function(){})},800)};
+ window.__memRetry=function(){try{if(!user||!fb.storeMem||!window.__memDirty)return;if(navigator.onLine===false)return;window.__memPush(user.uid,window.mem||[]).catch(function(){})}catch(e){}};
+ try{window.addEventListener("online",function(){setTimeout(function(){try{window.__memRetry()}catch(e){}},1500)});setInterval(function(){try{window.__memRetry()}catch(e){}},60000);document.addEventListener("visibilitychange",function(){try{if(document.visibilityState=="hidden"&&user&&fb.storeMem&&window.__memDirty)window.__memPush(user.uid,window.mem||[]).catch(function(){})}catch(e){}})}catch(e){}
  window.onChats=function(c){if(!user||!fb.storeAll)return;clearTimeout(window.__ct);window.__ct=setTimeout(function(){var d=c.slice(0,30),str=JSON.stringify(d);while(str.length>800000&&d.length>1){d.pop();str=JSON.stringify(d)}Promise.resolve(fb.storeAll(user.uid,d)).catch(function(e){if(!window.__syncWarn){window.__syncWarn=1;add("assistant","Could not sync chat history online ("+(e.code||e.message)+"). It is still saved in this browser.")}})},800)};
  var oldSave=window.save;
  window.save=function(){oldSave();if(user){var h=hist.slice(-20);Promise.resolve(fb.store(user.uid,h)).catch(function(e){add("assistant","Could not save history online: "+(e.code||e.message))})}};
  fb.onAuth(fb.auth,async function(u){
-  user=u;if(u){var _au=$("au");if(_au)_au.className=""}$("login").style.display=u?"none":"";$("logout").style.display="none";
+  user=u;if(!u){try{if(window.__memUnsub){window.__memUnsub();window.__memUnsub=null}}catch(e){}}if(u){var _au=$("au");if(_au)_au.className=""}$("login").style.display=u?"none":"";$("logout").style.display="none";
   var w=$("who");w.textContent="";
   if(u){var pb=document.createElement("button");pb.type="button";pb.className="pa";var nm=u.displayName||u.email||"Account";pb.title="Signed in as "+nm+". Tap to sign out.";pb.setAttribute("aria-label",pb.title);
    var ini=function(){pb.textContent=(nm.trim().charAt(0)||"?").toUpperCase()};
    if(u.photoURL){var im=document.createElement("img");im.alt="";im.referrerPolicy="no-referrer";im.onerror=function(){im.remove();ini()};im.src=u.photoURL;pb.appendChild(im)}else ini();
    pb.onclick=function(){if(confirm("Sign out of "+nm+"?"))fb.out()};w.appendChild(pb);
    // v27: the open chat is never auto-restored; v28: saved chats are in Settings > Chat history
-   if(fb.loadMem){try{window.mergeMem(await fb.loadMem(u.uid));await fb.storeMem(u.uid,window.mem.slice(-30))}catch(e){if(!window.__memWarn){window.__memWarn=1;toast("Memory sync failed ("+(e.code||e.message)+"). Saved in this browser.")}}}
+   if(fb.loadMem){try{window.mergeMem(await fb.loadMem(u.uid));await fb.storeMem(u.uid,window.mem.slice(-30));window.__memDirty=0}catch(e){window.__memDirty=1;if(!window.__memWarn){window.__memWarn=1;toast("Memory sync failed ("+(e.code||e.message)+"). Saved in this browser.")}}}
+   try{if(fb.watchMem)window.__memUnsub=fb.watchMem(u.uid,function(f){try{window.mergeMem(f)}catch(e){}})}catch(e){}
    if(fb.loadAll){try{var rem=await fb.loadAll(u.uid);window.mergeChats(rem);var cl=window.chats;if(fb.storeAll)await fb.storeAll(u.uid,window.chats.slice(0,30))}catch(e){if(!window.__syncWarn){window.__syncWarn=1;add("assistant","Could not sync chat history online ("+(e.code||e.message)+"). It is still saved in this browser.")}}}
   }
  });
