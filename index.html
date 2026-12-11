@@ -284,6 +284,19 @@ form.busy #stop{display:flex!important}
 .vitem button{background:#2a2040;border:1px solid #43325f;color:#eee;border-radius:9px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
 #vmCam{width:100%;border-radius:12px;background:#000;max-height:52vh}
 .drbtn{font-size:12px}
+
+/* ===== v77: push reminders + reminder banner ===== */
+#pushSw{position:relative;width:46px;height:26px;border-radius:999px;background:var(--bd);border:0;padding:0;flex:none}
+#pushSw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset .15s}
+#pushSw.on{background:var(--ac)}
+#pushSw.on:after{inset-inline-start:23px}
+#rembar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);left:50%;transform:translateX(-50%) translateY(-180%);z-index:9999;display:flex;align-items:center;gap:10px;width:min(560px,94vw);box-sizing:border-box;padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,#5b21b6,#9d174d);color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.5);transition:transform .25s ease}
+#rembar.on{transform:translateX(-50%) translateY(0)}
+#rembar .rbi{display:flex;flex:none;opacity:.92}
+#rembar .rbt{display:flex;flex-direction:column;min-width:0;flex:1}
+#rembar .rbt b{font-size:11px;letter-spacing:.5px;text-transform:uppercase;opacity:.85;font-weight:700}
+#rembar #rembX{font-size:14px;font-weight:600;line-height:1.3;max-height:2.6em;overflow:hidden;word-break:break-word}
+#rembar button{border:0;border-radius:999px;padding:9px 15px;background:#fff;color:#5b21b6;font:700 13px "Instrument Sans",sans-serif;cursor:pointer;flex:none}
 </style></head><body>
 <div id="spl"><div class="spi"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAQM0lEQVR42u2dTWxc1RmG33PPnT/PGMeEuAOCWEihK9SyC1I2IIigEpsKKUipuumyYsmqUrNIJVZsqFA3lSp10UhEYsei4PDTRSSySyW6aGGROECmSRPjeOz5vfd0MXOuz1zfmbl/M547931QBLIdmxl/73fe853vfFdUq08oEJJTLL4FhAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIghAIg80QM/6EASC6D34WLjtNZKhFQACRU8HecDmrFGl5/9g10nA4sYVEAJCcCEAL9fgdn6+fw9lvvoN/vcAUg+ePi5gWcv/QCbLsEV7kUAMkXj794GgDw+rNv4KCztxQ2iAIgkwNEWGj32zi1Wsf5Sy94KwEtEMkN2v/7VwIKgOSGt996x/vv85dewKnVOtr9duZLohQAGYuAgKOcEfujOVs/h36/AyEoALKsAhACrU5zxP4ErQgUAFlqgja95y+9gEqplvlyKAVAJmLbpbGb3ldOv5b5cigFQI74fktYqBaraPfbWK+sH/H/fiqFCixhZXJDTAEQL+gtYcGFi2Z7F/f3GkfKn+P2Aff3Gmi2d70eIf0nE6+9Wn1CMQTyhxmg7X7b6++pldfw0jOv4uLmBTz+4ump2R8Ati7fxAcfvocbjeu4v9fwPr5SWvV+jlIKCooCIMef7V24aHWa3sdOrda9RrcwAR9GDADw2fYn3s+x7RJKsrRwIsi0AGa1zC5qtkrj/XCUAylk5CyfVBA3Gtex09pBQRYWaq+QUQEIKF8WS7vysYjZaqJooUK9H28892YqmT6uGH79/i/R7DZhwVqI9zdzAtCXM9Yr6xM3aEnQ2SorIlBQXlafhq7p69LmrIWwdfkmHn61jSu3r+JG4zpavdZCnR1kcAUYZH8pJP78i39gDQ52Icd+9RqcyD/hT1+/i4+/+Qi18trCH/RYwkKzvYs3nnsTv33+d+H+jrMPoQbvixQW+j8rpiqGcZti2y4tnAWys2d/Btmu2d7F377+A371/O8nfvUkcRx5M4ZBcXHzAr68cw2OciBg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" alt="Veenix"></div><div class="spt">Veenix AI</div><div class="sps">Your own AI chatbot</div></div>
 <header><button id="menu" type="button" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><span id="hT1">Veenix AI<img id="hlogo" src="data:image/png;base64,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" alt="Veenix logo"></span><small>Your own AI chatbot</small></div></header>
@@ -293,7 +306,7 @@ form.busy #stop{display:flex!important}
 <div id="a2" style="display:none"><button id="aBk" type="button">&larr; Back</button><h2 id="aT2">Enter your password</h2><p class="am" id="aEm"></p><label class="afl" for="aP" id="aPl">Password</label><input id="aP" type="password" autocomplete="current-password" placeholder="Password"><div class="arow"><button id="aRs" class="alk" type="button">Forgot password?</button><button id="aNw" class="alk" type="button">New here? Create account</button></div><button id="aGo" type="button">Continue</button></div>
 <div id="aErr" role="status"></div></div></div><div id="hv"><div id="hp"><div class="hd1"><b id="hApp">Veenix AI</b><button id="srch" type="button" aria-label="Search chats"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button id="hX" type="button">✕</button></div><div id="hPin" class="hsec">Pinned</div><div id="hlp"></div><div id="hRec" class="hsec">Recents</div><div id="hlr"></div><button id="hAll" type="button">See all...</button><div id="hBot"><button id="clear" type="button" class="hb" title="New chat" aria-label="New chat"><span class="ci"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><span id="clearL">New chat</span></button><button id="gear" type="button" class="hb" title="Settings" aria-label="Settings">⚙</button><span id="who"></span><button id="login" type="button" class="gb" title="Sign in with Google" aria-label="Sign in with Google" style="display:none"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="loginL">Sign in</span></button><button id="logout" type="button" class="hb" style="display:none">Sign out</button><button id="ytkey" type="button" class="hb" style="display:none">YT Key</button></div></div></div><div id="ov"><div id="pn"><h3 id="sT">Settings</h3><label id="sL">Language</label><input id="ls" type="search" placeholder="Search language..." autocomplete="off"><select id="lang" size="1"></select><label id="sM">Mode</label><div id="md"></div><label id="sC">Accent color</label><div id="th"></div><div class="mem"><div class="mh"><b id="styT">Study mode</b><select id="stSel" class="stsel"><option value="auto">Auto</option><option value="on">On</option><option value="off">Off</option></select></div><div class="mp" id="styP"></div></div><div class="mem"><div class="mh"><b>Model</b><select id="mtSel" class="stsel"><option value="auto">Auto</option><option value="fast">Fast</option><option value="smart">Smart</option></select></div><div class="mp">Auto picks per message. Fast gives quick short answers. Smart uses the strongest model.</div></div>
 <div class="mem"><div class="mh"><b>Auto tasks</b><button id="atOpen" type="button" class="stsel" style="cursor:pointer">Manage</button></div><div class="mp">A task Veenix runs on its own and puts the answer in a new chat. Runs while Veenix is open, and catches up next time it opens.</div></div>
-<div class="mem"><div class="mh"><b>File library</b><button id="libOpen" type="button" class="stsel" style="cursor:pointer">Open</button></div><div class="mp" id="libSz">Files you upload are kept here and can be reopened.</div></div>
+<div class="mem"><div class="mh"><b>File library</b><button id="libOpen" type="button" class="stsel" style="cursor:pointer">Open</button></div><div class="mp" id="libSz">Files you upload are kept here and can be reopened.</div></div><div class="mem"><div class="mh"><b id="prT">Push reminders</b><button id="pushSw" type="button" role="switch" aria-checked="false"></button></div><div class="mp" id="prP">Reminders reach this device even when Veenix is closed. Needs notification permission.</div><label id="prRl" for="ringSel">Ringtone</label><select id="ringSel" class="stsel"><option value="beep">Beep</option><option value="bell">Bell</option><option value="chime">Chime</option><option value="silent">Silent</option></select><div class="mp" id="prN">The ringtone plays once for about 10 seconds. The banner stays until you press Got it.</div></div>
 <div class="mem"><div class="mh"><b id="spT">Spoken replies</b><button id="spSw" type="button" role="switch" aria-checked="true" class="on"></button></div><div class="mp" id="spP"></div><label id="spVl"></label><div id="spV"></div><div class="mp" id="spN"></div></div><div class="mem"><div class="mh"><b id="ciT">Custom instructions</b></div><div class="mp" id="ciP"></div><label id="ciNl" for="ciN">Your name</label><input id="ciN" type="text" maxlength="40" autocomplete="off"><label id="ciSl" for="ciS">Reply style</label><select id="ciS"></select></div>
 <div class="mem"><div class="mh"><b id="prompT">Saved prompts</b></div><div class="mp" id="prompP"></div><div id="promptL"></div><div class="ma"><input id="promptI" maxlength="200" autocomplete="off"><button id="promptAdd" type="button">Add</button></div></div>
 <button id="expM" class="xb" type="button">Export as Markdown</button><button id="shrB" class="xb" type="button">Share chat as image</button><div id="tst" role="status"></div><div id="ib" role="dialog"><div id="ia"><b id="iT">Install Veenix on your phone</b><span id="iP"></span><div class="r"><button id="iB" type="button">Install</button><button id="iN" type="button">Not now</button></div></div><div id="ii" style="display:none"><b id="iT2"></b><span id="iP2"></span><div class="r"><button id="iG" type="button">Got it</button></div></div></div><button id="inst" style="display:none" class="xb" type="button">Install app</button><div id="instH" class="mp" style="display:none;margin-top:14px"></div><button id="xpB" class="xb" type="button">Export chat</button><button id="hB" type="button">Chat history</button><button id="hClr" class="xb" type="button" style="color:#f87171">Clear all</button><button class="done" id="sD" type="button">Done</button></div></div>
@@ -1438,5 +1451,140 @@ function wire75(){
 }
 document.addEventListener("DOMContentLoaded",wire75);
 window.addEventListener("load",wire75);
+</script>
+
+<script>
+/* ================= v77: push reminders + in-page reminder banner ================= */
+var VAPID_PUB="BKz7dBZkwrlL3C_SBGhdxTp31qCELIERkQMZReGtg55xrRyx_Z5gsrmEHgVdZ4RoI5zgdsrSFTOZ5M2cYH3n290";
+var PRK={
+ "en":{prT:"Push reminders",prP:"Reminders reach this device even when Veenix is closed. Needs notification permission.",prR:"Ringtone",prN:"The ringtone plays once for about 10 seconds. The banner stays until you press Got it.",got:"Got it",ring:"Reminder",noSup:"This browser cannot show push reminders",noPerm:"Notifications are blocked for this site. Allow them in the browser settings.",fail:"Could not turn on push reminders",on:"Push reminders on",off:"Push reminders off",tapRing:"Tap anywhere to start the sound"},
+ "ml":{prT:"\u0D2A\u0D41\u0D37\u0D4D \u0D13\u0D7C\u0D2E\u0D4D\u0D2E\u0D2A\u0D4D\u0D2A\u0D46\u0D1F\u0D41\u0D24\u0D4D\u0D24\u0D32\u0D41\u0D15\u0D7E",prP:"\u0D35\u0D40\u0D28\u0D3F\u0D15\u0D4D\u0D38\u0D4D \u0D05\u0D1F\u0D1A\u0D4D\u0D1A\u0D3F\u0D30\u0D3F\u0D15\u0D4D\u0D15\u0D41\u0D2E\u0D4D\u0D2A\u0D4B\u0D34\u0D41\u0D02 \u0D08 \u0D21\u0D3F\u0D35\u0D48\u0D38\u0D3F\u0D7D \u0D13\u0D7C\u0D2E\u0D4D\u0D2E\u0D2A\u0D4D\u0D2A\u0D46\u0D1F\u0D41\u0D24\u0D4D\u0D24\u0D7D \u0D32\u0D2D\u0D3F\u0D15\u0D4D\u0D15\u0D41\u0D02. \u0D28\u0D4B\u0D1F\u0D4D\u0D1F\u0D3F\u0D2B\u0D3F\u0D15\u0D4D\u0D15\u0D47\u0D37\u0D7B \u0D05\u0D28\u0D41\u0D2E\u0D24\u0D3F \u0D35\u0D47\u0D23\u0D02.",prR:"\u0D31\u0D3F\u0D02\u0D17\u0D4D\u0D1F\u0D4B\u0D7A",prN:"\u0D31\u0D3F\u0D02\u0D17\u0D4D\u0D1F\u0D4B\u0D7A \u0D12\u0D30\u0D41 \u0D24\u0D35\u0D23 \u0D2E\u0D3E\u0D24\u0D4D\u0D30\u0D02 \u0D0F\u0D15\u0D26\u0D47\u0D36\u0D02 10 \u0D38\u0D46\u0D15\u0D4D\u0D15\u0D7B\u0D21\u0D4D \u0D15\u0D47\u0D7E\u0D15\u0D4D\u0D15\u0D41\u0D02. \u201C\u0D15\u0D3F\u0D1F\u0D4D\u0D1F\u0D3F\u201D \u0D05\u0D2E\u0D7C\u0D24\u0D4D\u0D24\u0D41\u0D28\u0D4D\u0D28\u0D24\u0D41\u0D35\u0D30\u0D46 \u0D2C\u0D3E\u0D28\u0D7C \u0D28\u0D3F\u0D7D\u0D15\u0D4D\u0D15\u0D41\u0D02.",got:"\u0D15\u0D3F\u0D1F\u0D4D\u0D1F\u0D3F",ring:"\u0D13\u0D7C\u0D2E\u0D4D\u0D2E\u0D2A\u0D4D\u0D2A\u0D46\u0D1F\u0D41\u0D24\u0D4D\u0D24\u0D7D",noSup:"\u0D08 \u0D2C\u0D4D\u0D30\u0D57\u0D38\u0D7C \u0D2A\u0D41\u0D37\u0D4D \u0D13\u0D7C\u0D2E\u0D4D\u0D2E\u0D2A\u0D4D\u0D2A\u0D46\u0D1F\u0D41\u0D24\u0D4D\u0D24\u0D7D \u0D15\u0D3E\u0D23\u0D3F\u0D15\u0D4D\u0D15\u0D3F\u0D32\u0D4D\u0D32",noPerm:"\u0D08 \u0D38\u0D48\u0D31\u0D4D\u0D31\u0D3F\u0D28\u0D4D \u0D28\u0D4B\u0D1F\u0D4D\u0D1F\u0D3F\u0D2B\u0D3F\u0D15\u0D4D\u0D15\u0D47\u0D37\u0D7B \u0D24\u0D1F\u0D1E\u0D4D\u0D1E\u0D3F\u0D30\u0D3F\u0D15\u0D4D\u0D15\u0D41\u0D28\u0D4D\u0D28\u0D41. \u0D2C\u0D4D\u0D30\u0D57\u0D38\u0D7C \u0D38\u0D46\u0D31\u0D4D\u0D31\u0D3F\u0D02\u0D17\u0D3F\u0D7D \u0D05\u0D28\u0D41\u0D2E\u0D24\u0D3F\u0D15\u0D4D\u0D15\u0D41\u0D15.",fail:"\u0D2A\u0D41\u0D37\u0D4D \u0D13\u0D7C\u0D2E\u0D4D\u0D2E\u0D2A\u0D4D\u0D2A\u0D46\u0D1F\u0D41\u0D24\u0D4D\u0D24\u0D7D \u0D06\u0D28\u0D4D \u0D06\u0D15\u0D4D\u0D15\u0D3E\u0D7B \u0D15\u0D34\u0D3F\u0D1E\u0D4D\u0D1E\u0D3F\u0D32\u0D4D\u0D32",on:"\u0D2A\u0D41\u0D37\u0D4D \u0D13\u0D7C\u0D2E\u0D4D\u0D2E\u0D2A\u0D4D\u0D2A\u0D46\u0D1F\u0D41\u0D24\u0D4D\u0D24\u0D7D \u0D13\u0D7A",off:"\u0D2A\u0D41\u0D37\u0D4D \u0D13\u0D7C\u0D2E\u0D4D\u0D2E\u0D2A\u0D4D\u0D2A\u0D46\u0D1F\u0D41\u0D24\u0D4D\u0D24\u0D7D \u0D13\u0D2B\u0D4D\u0D2B\u0D4D",tapRing:"\u0D36\u0D2C\u0D4D\u0D26\u0D02 \u0D24\u0D41\u0D1F\u0D19\u0D4D\u0D19\u0D3E\u0D7B \u0D0E\u0D35\u0D3F\u0D1F\u0D46\u0D2F\u0D41\u0D02 \u0D24\u0D4A\u0D1F\u0D41\u0D15"},
+ "hi":{prT:"\u092A\u0941\u0936 \u0930\u093F\u092E\u093E\u0907\u0902\u0921\u0930",prP:"Veenix \u092C\u0902\u0926 \u0939\u094B\u0928\u0947 \u092A\u0930 \u092D\u0940 \u0907\u0938 \u0921\u093F\u0935\u093E\u0907\u0938 \u092A\u0930 \u0930\u093F\u092E\u093E\u0907\u0902\u0921\u0930 \u092E\u093F\u0932\u0947\u0917\u093E\u0964 \u0928\u094B\u091F\u093F\u092B\u093F\u0915\u0947\u0936\u0928 \u0915\u0940 \u0905\u0928\u0941\u092E\u0924\u093F \u091A\u093E\u0939\u093F\u090F\u0964",prR:"\u0930\u093F\u0902\u0917\u091F\u094B\u0928",prN:"\u0930\u093F\u0902\u0917\u091F\u094B\u0928 \u090F\u0915 \u092C\u093E\u0930 \u0932\u0917\u092D\u0917 10 \u0938\u0947\u0915\u0902\u0921 \u092C\u091C\u0924\u0940 \u0939\u0948\u0964 \u201C\u092E\u093F\u0932 \u0917\u092F\u093E\u201D \u0926\u092C\u093E\u0928\u0947 \u0924\u0915 \u092C\u0948\u0928\u0930 \u0930\u0939\u0947\u0917\u093E\u0964",got:"\u092E\u093F\u0932 \u0917\u092F\u093E",ring:"\u0930\u093F\u092E\u093E\u0907\u0902\u0921\u0930",noSup:"\u092F\u0939 \u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u092A\u0941\u0936 \u0930\u093F\u092E\u093E\u0907\u0902\u0921\u0930 \u0928\u0939\u0940\u0902 \u0926\u093F\u0916\u093E \u0938\u0915\u0924\u093E",noPerm:"\u0907\u0938 \u0938\u093E\u0907\u091F \u0915\u0947 \u0932\u093F\u090F \u0928\u094B\u091F\u093F\u092B\u093F\u0915\u0947\u0936\u0928 \u092C\u0902\u0926 \u0939\u0948\u0902\u0964 \u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u0938\u0947\u091F\u093F\u0902\u0917\u094D\u0938 \u092E\u0947\u0902 \u0905\u0928\u0941\u092E\u0924\u093F \u0926\u0947\u0902\u0964",fail:"\u092A\u0941\u0936 \u0930\u093F\u092E\u093E\u0907\u0902\u0921\u0930 \u091A\u093E\u0932\u0942 \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u0947",on:"\u092A\u0941\u0936 \u0930\u093F\u092E\u093E\u0907\u0902\u0921\u0930 \u091A\u093E\u0932\u0942",off:"\u092A\u0941\u0936 \u0930\u093F\u092E\u093E\u0907\u0902\u0921\u0930 \u092C\u0902\u0926",tapRing:"\u0906\u0935\u093E\u091C\u093C \u0936\u0941\u0930\u0942 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0915\u0939\u0940\u0902 \u092D\u0940 \u091F\u0948\u092A \u0915\u0930\u0947\u0902"},
+ "ar":{prT:"\u062A\u0646\u0628\u064A\u0647\u0627\u062A \u0627\u0644\u062F\u0641\u0639",prP:"\u064A\u0635\u0644\u0643 \u0627\u0644\u062A\u0630\u0643\u064A\u0631 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u062D\u062A\u0649 \u0644\u0648 \u0643\u0627\u0646 Veenix \u0645\u063A\u0644\u0642\u064B\u0627. \u064A\u062D\u062A\u0627\u062C \u0625\u0644\u0649 \u0625\u0630\u0646 \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062A.",prR:"\u0646\u063A\u0645\u0629 \u0627\u0644\u062A\u0646\u0628\u064A\u0647",prN:"\u062A\u064F\u0634\u063A\u0651\u064E\u0644 \u0627\u0644\u0646\u063A\u0645\u0629 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0644\u0646\u062D\u0648 10 \u062B\u0648\u0627\u0646\u064D. \u064A\u0628\u0642\u0649 \u0627\u0644\u0634\u0631\u064A\u0637 \u062D\u062A\u0649 \u062A\u0636\u063A\u0637 \u201C\u062A\u0645\u201D.",got:"\u062A\u0645",ring:"\u062A\u0630\u0643\u064A\u0631",noSup:"\u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0644\u0627 \u064A\u062F\u0639\u0645 \u062A\u0646\u0628\u064A\u0647\u0627\u062A \u0627\u0644\u062F\u0641\u0639",noPerm:"\u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062A \u0645\u062D\u0638\u0648\u0631\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u0645\u0648\u0642\u0639. \u0627\u0633\u0645\u062D \u0628\u0647\u0627 \u0645\u0646 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u062A\u0635\u0641\u062D.",fail:"\u062A\u0639\u0630\u0631 \u062A\u0634\u063A\u064A\u0644 \u062A\u0646\u0628\u064A\u0647\u0627\u062A \u0627\u0644\u062F\u0641\u0639",on:"\u062A\u0646\u0628\u064A\u0647\u0627\u062A \u0627\u0644\u062F\u0641\u0639 \u0645\u0634\u063A\u0644\u0629",off:"\u062A\u0646\u0628\u064A\u0647\u0627\u062A \u0627\u0644\u062F\u0641\u0639 \u0645\u062A\u0648\u0642\u0641\u0629",tapRing:"\u0627\u0636\u063A\u0637 \u0641\u064A \u0623\u064A \u0645\u0643\u0627\u0646 \u0644\u0628\u062F\u0621 \u0627\u0644\u0635\u0648\u062A"},
+ "manglish":{prT:"Push reminders",prP:"Veenix adachirikkumbolum ee device-il reminder varum. Notification permission venam.",prR:"Ringtone",prN:"Ringtone oru thavana mathram 10 second kelkkum. \u201CKitti\u201D adikkunna vare banner nilkkum.",got:"Kitti",ring:"Reminder",noSup:"Ee browser push reminder kaanikkan pattilla",noPerm:"Ee site-inu notification block aanu. Browser settings-il allow cheyyuka.",fail:"Push reminder on aakkan kazhinjilla",on:"Push reminders on",off:"Push reminders off",tapRing:"Sound thudangan evideyum thoduka"}
+};
+function prl(k){var l="en";try{l=curLang()}catch(e){}var d=PRK[l]||PRK.en;return d[k]||PRK.en[k]}
+function prBytes(s){s=String(s||"").replace(/-/g,"+").replace(/_/g,"/");var p="=".repeat((4-s.length%4)%4);var raw=atob(s+p),o=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)o[i]=raw.charCodeAt(i);return o}
+var RING="beep";try{RING=localStorage.getItem("veenix_ring")||"beep"}catch(e){}
+var PUSHID="";try{PUSHID=localStorage.getItem("veenix_pushid")||""}catch(e){}
+var SWREG=null,AC=null,RINGTIMER=null,CURREM="";
+function pushOK(){try{return ("serviceWorker" in navigator)&&("PushManager" in window)&&!!window.isSecureContext}catch(e){return false}}
+function pushLbl(){var b=document.getElementById("pushSw");if(!b)return;var on=!!PUSHID;b.className=on?"on":"";b.setAttribute("aria-checked",on?"true":"false")}
+async function swReg(){if(SWREG)return SWREG;SWREG=await navigator.serviceWorker.register("veenix-sw.js",{scope:"./"});try{await navigator.serviceWorker.ready}catch(e){}return SWREG}
+async function pushOn(){
+ if(!pushOK()){toast(prl("noSup"));return}
+ var perm="granted";try{perm=Notification.permission}catch(e){}
+ if(perm==="default"){try{perm=await Notification.requestPermission()}catch(e){}}
+ if(perm!=="granted"){toast(prl("noPerm"));pushLbl();return}
+ try{
+  var reg=await swReg();
+  var sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:prBytes(VAPID_PUB)});
+  var j=sub.toJSON();
+  var r=await fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"sub",rid:PUSHID,sub:{endpoint:j.endpoint,keys:j.keys}})});
+  var d=await r.json();
+  if(!d||!d.id)throw new Error((d&&d.error&&d.error.message)||"no id");
+  PUSHID=d.id;try{localStorage.setItem("veenix_pushid",PUSHID)}catch(e){}
+  REM.forEach(function(x){if(!x.ack)remPush(x)});
+  toast(prl("on"));
+ }catch(e){toast(prl("fail")+": "+(e&&e.message?e.message:e))}
+ pushLbl()
+}
+async function pushOff(){
+ try{var reg=await swReg();var sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}
+ if(PUSHID){try{await fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"unsub",rid:PUSHID})})}catch(e){}}
+ PUSHID="";try{localStorage.removeItem("veenix_pushid")}catch(e){}
+ toast(prl("off"));pushLbl()
+}
+function remPush(r){
+ if(!PUSHID||!r||r.ack)return;
+ try{fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"set",rid:r.id,at:r.when,text:r.text,sid:PUSHID})}).then(function(x){if(x&&x.ok){r.sync=1;try{remSave()}catch(e){}}}).catch(function(){})}catch(e){}
+}
+function remPushDel(r){if(!PUSHID||!r)return;try{fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"del",rid:r.id})}).catch(function(){})}catch(e){}}
+function ringCtx(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==="suspended"){AC.resume().catch(function(){})}return AC}catch(e){return null}}
+var MASTER=null,COMP=null;
+function bus(c){
+ try{if(!MASTER||MASTER._c!==c){MASTER=c.createGain();MASTER.gain.value=2.8;MASTER._c=c;COMP=c.createDynamicsCompressor();COMP.threshold.value=-1.5;COMP.knee.value=0;COMP.ratio.value=20;COMP.attack.value=0.001;COMP.release.value=0.1;MASTER.connect(COMP);COMP.connect(c.destination)}return MASTER}catch(e){return c.destination}
+}
+function tone(freq,start,dur,type,vol){
+ var c=ringCtx();if(!c)return;
+ var out=bus(c),t0=c.currentTime+start,v=vol||0.5;
+ var parts=[[1,1,type||"sine"],[2,0.34,"sine"],[3,0.16,"sine"]];
+ for(var pi=0;pi<parts.length;pi++){
+  try{
+   var m=parts[pi],o=c.createOscillator(),g=c.createGain();
+   o.type=m[2];o.frequency.value=freq*m[0];
+   g.gain.setValueAtTime(0.0001,t0);
+   g.gain.linearRampToValueAtTime(Math.max(0.0002,v*m[1]),t0+0.06);
+   g.gain.setValueAtTime(Math.max(0.0002,v*m[1]),t0+Math.max(0.07,dur*0.45));
+   g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+   o.connect(g);g.connect(out);o.start(t0);o.stop(t0+dur+0.05);
+  }catch(e){}
+ }
+}
+function ringOnce(){
+ if(RING==="silent")return;
+ var i;
+ if(RING==="bell"){for(i=0;i<5;i++){tone(659.3,i*2.2,1.1,"triangle",0.6);tone(987.8,i*2.2+0.03,0.9,"sine",0.34)}}
+ else if(RING==="beep"){for(i=0;i<11;i++){tone(1000,i*1.0,0.16,"square",0.55);tone(1000,i*1.0+0.22,0.16,"square",0.55)}}
+ else {for(i=0;i<5;i++){tone(880,i*2.2,0.5,"sine",0.62);tone(1174.7,i*2.2+0.2,0.55,"sine",0.5)}}
+}
+function ringStart(){ringStop();if(RING==="silent")return;ringOnce()}
+function ringStop(){if(AC){try{AC.close()}catch(e){}AC=null}if(RINGTIMER){clearInterval(RINGTIMER);RINGTIMER=null}}
+function remBar(){
+ var b=document.getElementById("rembar");
+ if(b)return b;
+ b=document.createElement("div");b.id="rembar";b.setAttribute("role","alert");
+ b.innerHTML='<div class="rbi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 4l2 2M19 4l-2 2"/></svg></div><div class="rbt"><b id="rembH"></b><span id="rembX"></span></div><button id="rembG" type="button"></button>';
+ document.body.appendChild(b);
+ document.getElementById("rembG").onclick=function(){ackRem()};
+ return b;
+}
+function showRemBar(text,rid){
+ CURREM=rid||"";
+ var b=remBar();
+ document.getElementById("rembH").textContent=prl("ring");
+ document.getElementById("rembX").textContent=text||"";
+ document.getElementById("rembG").textContent=prl("got");
+ b.className="on";
+ ringStart();
+ try{var c=ringCtx();if(c&&c.state==="suspended"){toast(prl("tapRing"));
+  var once=function(){try{c.resume()}catch(e){}ringStart();document.removeEventListener("pointerdown",once,true);document.removeEventListener("keydown",once,true)};
+  document.addEventListener("pointerdown",once,true);document.addEventListener("keydown",once,true)}}catch(e){}
+}
+function hideRemBar(){var b=document.getElementById("rembar");if(b)b.className="";ringStop();CURREM=""}
+function ackRem(){
+ var id=CURREM;
+ if(id){REM.forEach(function(r){if(r.id===id&&!r.ack){r.ack=1;remPushDel(r)}});try{remSave()}catch(e){}}
+ try{if(window.__remAck)window.__remAck({id:id})}catch(e){}
+ hideRemBar();try{toast("Reminder cleared")}catch(e){}
+}
+remFire=function(r){
+ showRemBar(r&&r.text,r&&r.id);
+ try{var row=document.createElement("div");row.className="row rb";var d=document.createElement("div");d.className="m";d.textContent=(r&&r.text)||"";row.appendChild(d);chat.appendChild(row);chat.scrollTop=chat.scrollHeight}catch(e){}
+};
+function prLabels(){
+ var t=document.getElementById("prT"),p=document.getElementById("prP"),rl=document.getElementById("prRl"),n=document.getElementById("prN");
+ if(t)t.textContent=prl("prT");if(p)p.textContent=prl("prP");if(rl)rl.textContent=prl("prR");if(n)n.textContent=prl("prN");
+ var g=document.getElementById("rembG");if(g&&document.getElementById("rembar").className==="on")g.textContent=prl("got");
+ pushLbl();
+}
+(function(){
+ var sw=document.getElementById("pushSw");
+ if(sw)sw.onclick=function(){if(PUSHID)pushOff();else pushOn()};
+ var s=document.getElementById("ringSel");
+ if(s){s.value=RING;s.onchange=function(){RING=s.value;try{localStorage.setItem("veenix_ring",RING)}catch(e){}var b=document.getElementById("rembar");if(b&&b.className==="on")ringStart()}}
+ prLabels();
+ var g=document.getElementById("gear");if(g)g.addEventListener("click",function(){setTimeout(prLabels,60)});
+ if(PUSHID){REM.forEach(function(r){if(!r.ack&&!r.sync)remPush(r)})}
+})();
+try{
+ if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("message",function(e){var d=e.data||{};if(d&&d.veenixPush){showRemBar(d.veenixPush.body||"",d.veenixPush.id||"")}})}
+}catch(e){}
+try{
+ var sp=new URLSearchParams(location.search),rid=sp.get("rem");
+ if(rid){var f=null;REM.forEach(function(r){if(r.id===rid)f=r});showRemBar(f?f.text:(sp.get("t")||""),rid);if(history.replaceState)history.replaceState(null,"",location.pathname)}
+ else{for(var ri=0;ri<REM.length;ri++){var rr=REM[ri];if(!rr.ack&&rr.when<=Date.now()){showRemBar(rr.text,rr.id);break}}}
+}catch(e){}
 </script>
 </body></html>
