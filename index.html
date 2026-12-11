@@ -1481,7 +1481,7 @@ async function pushOn(){
   var sub=await reg.pushManager.getSubscription();
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:prBytes(VAPID_PUB)});
   var j=sub.toJSON();
-  var r=await fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"sub",rid:PUSHID,sub:{endpoint:j.endpoint,keys:j.keys}})});
+  var r=await fetch(WORKER+"/push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"sub",rid:PUSHID,sub:{endpoint:j.endpoint,keys:j.keys}})});
   var d=await r.json();
   if(!d||!d.id)throw new Error((d&&d.error&&d.error.message)||"no id");
   PUSHID=d.id;try{localStorage.setItem("veenix_pushid",PUSHID)}catch(e){}
@@ -1492,15 +1492,15 @@ async function pushOn(){
 }
 async function pushOff(){
  try{var reg=await swReg();var sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}
- if(PUSHID){try{await fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"unsub",rid:PUSHID})})}catch(e){}}
+ if(PUSHID){try{await fetch(WORKER+"/push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"unsub",rid:PUSHID})})}catch(e){}}
  PUSHID="";try{localStorage.removeItem("veenix_pushid")}catch(e){}
  toast(prl("off"));pushLbl()
 }
 function remPush(r){
  if(!PUSHID||!r||r.ack)return;
- try{fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"set",rid:r.id,at:r.when,text:r.text,sid:PUSHID})}).then(function(x){if(x&&x.ok){r.sync=1;try{remSave()}catch(e){}}}).catch(function(){})}catch(e){}
+ try{fetch(WORKER+"/push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"set",rid:r.id,at:r.when,text:r.text,sid:PUSHID})}).then(function(x){if(x&&x.ok){r.sync=1;try{remSave()}catch(e){}}}).catch(function(){})}catch(e){}
 }
-function remPushDel(r){if(!PUSHID||!r)return;try{fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"del",rid:r.id})}).catch(function(){})}catch(e){}}
+function remPushDel(r){if(!PUSHID||!r)return;try{fetch(WORKER+"/push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"del",rid:r.id})}).catch(function(){})}catch(e){}}
 function ringCtx(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==="suspended"){AC.resume().catch(function(){})}return AC}catch(e){return null}}
 var MASTER=null,COMP=null;
 function bus(c){
