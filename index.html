@@ -1500,7 +1500,8 @@ function remPush(r){
  if(!PUSHID||!r||r.ack)return;
  try{fetch(WORKER+"/push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"set",rid:r.id,at:r.when,text:r.text,sid:PUSHID})}).then(function(x){if(x&&x.ok){r.sync=1;try{remSave()}catch(e){}}}).catch(function(){})}catch(e){}
 }
-function remPushDel(r){if(!PUSHID||!r)return;try{fetch(WORKER+"/push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"del",rid:r.id})}).catch(function(){})}catch(e){}}
+function remPushDel(r){var id=(typeof r==="string")?r:(r&&r.id);if(!PUSHID||!id)return;try{fetch(WORKER+"/push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:"del",rid:id})}).catch(function(){})}catch(e){}}
+window.__remSync=remPush;
 function ringCtx(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==="suspended"){AC.resume().catch(function(){})}return AC}catch(e){return null}}
 var MASTER=null,COMP=null;
 function bus(c){
@@ -1555,7 +1556,7 @@ function showRemBar(text,rid){
 function hideRemBar(){var b=document.getElementById("rembar");if(b)b.className="";ringStop();CURREM=""}
 function ackRem(){
  var id=CURREM;
- if(id){REM.forEach(function(r){if(r.id===id&&!r.ack){r.ack=1;remPushDel(r)}});try{remSave()}catch(e){}}
+ if(id){REM.forEach(function(r){if(r.id===id&&!r.ack){r.ack=1}});try{remSave()}catch(e){}remPushDel(id)}
  try{if(window.__remAck)window.__remAck({id:id})}catch(e){}
  hideRemBar();try{toast("Reminder cleared")}catch(e){}
 }
